@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "SpectraHub — F5PGP",
+  "short_name": "SpectraHub",
+  "description": "Multi-protocol SDR reception console",
+  "lang": "en",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06101e",
+  "theme_color": "#071322",
+  "icons": [
+    {
+      "src": "./radio-sdr-pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./radio-sdr-pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -5,11 +5,14 @@
 - [x] Document historical binary hashes and exact paths.
 - [x] Prepare public-only V091 console source and public license page.
 - [ ] Confirm V091 in real reception and freeze functional development.
-- [ ] Obtain actual deployed DSP files and compare with reference SHA-256.
-- [ ] Recover exact source of both Zstandard decoders.
+- [x] Compare the 12 supplied deployed DSP files with reference SHA-256 (12/12 match).
+- [x] Compare supplied deployed index.html with PUBLIC V091 (identical).
+- [x] Identify and hash the two supplied Zstandard decoder binaries.
+- [ ] Resolve exact Zstandard decoder source/provenance; original sources missing.
 - [ ] Verify remaining Emscripten and Go license notices; preserve them alongside artifacts.
-- [ ] Reconcile receiver catalogue, frequencies, manifest/service worker,
-      icons and HFtools dependencies with the actual public deployment.
+- [x] Inventory supplied catalogue, frequencies, manifest/service worker and two icons.
+- [ ] Review catalogue/frequency data redistribution rights before committing the data.
+- [ ] Obtain both missing PWA icons and the HFtools/WEFAX modules and sources.
 - [ ] Check third-party provenance and any license compatibility questions.
 - [ ] Decide overall program license with the author; do not assume the absence
       of a root LICENSE removes third-party or copyleft obligations.
@@ -18,6 +21,8 @@
 - [ ] Test standalone install locally before opening the repository.
 - [ ] Publish repository and tag a validated release; set homepage to spectrahub.fr.
 - [ ] Update the website's license page with the actual repository URL.
+
+See [DEPLOYED-AUDIT-V091.md](DEPLOYED-AUDIT-V091.md) for precise evidence and limitations.
 
 Keep private LAB tools, diagnostics, recordings, reports, historical archives
 and credentials out of this seed repository. If any LAB artifact is itself

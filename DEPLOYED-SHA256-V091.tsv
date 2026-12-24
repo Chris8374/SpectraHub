@@ -1,0 +1,22 @@
+path	bytes	sha256	status
+web/nr-live-v01/wdsp.js	57298	8bae0d15e548858d4398d6c98b2fb0896325550e54cb1eec09dc24582db2e60c	matched reference
+web/nr-live-v01/worker.js	3294	1300ec7b28cdc522da55300fc7225f56500207879818326efe901d606b3a34f0	matched reference
+web/nr-live-v01/wdsp.wasm	2757741	82d6ebeff46066e248e16a60735553bff425c81899ea57b412f6da3b7ebd2c01	matched reference
+web/nr-lab-cw-v01/wdsp-cw-standard.js	57310	45ea815164493ce3dea517d44da297b730272600f389daefce2037afbada4c8a	matched reference
+web/nr-lab-cw-v01/worker-live.js	3055	4ef2c963c952db3f5c6f9178901f1ca0cd129ab9e69096d8efa20960a14e1482	matched reference
+web/nr-lab-cw-v01/wdsp-cw-standard.wasm	2793274	c1527eb542c1f14514bed9e443761bfaad66e0676a206be716e386e22911d2c2	matched reference
+web/nr2-simd-v047/moteur.js	563	d21feb333af779e3089d10f751d8cb53969ff72b9c3332ada7b78daf893c64ad	matched reference
+web/nr2-simd-v047/wdsp-scalaire.wasm	2765299	71d508f107bd48c99c60e9008840de1b6612525c3da9238a2f96f19a811646be	matched reference
+web/nr2-simd-v047/wdsp-simd.wasm	2767923	93f4e3db2fd035b5be7ebe6ea9a25c8767f6335028182a22eebf8ba65b3800f1	matched reference
+web/nr2-simd-v047/wdsp.js	57582	226f5555dfdd8faa0ed15e51ab768d617ac5a43b49fa0ae9ff8a4f86307bbd22	matched reference
+web/nr2-simd-v047/worker-sequentiel.js	3363	60ec098dca40438d3db5c51ee6540d525aab9d6f31c0ff4971f244bf79323879	matched reference
+web/nr2-simd-v047/worker.js	8159	abb52023bb0361a902e0bc04e18a5c4dab53eda794c9aaf96b0450dff1569718	matched reference
+web/decoders/phantom-zstd.wasm	2528567	fc980cc7409f721ec4535f61632825edd3f759e68a955bb31dbd27bba1ae0455	deployed copy; reference not available
+web/decoders/uber-zstd.wasm	2737917	9070f094cf816d8d3467d8d742cc07b3308497308327fd258acc8bb5c9b08927	deployed copy; reference not available
+web/index.html	810937	01675012241e6a968915599a7ea2ae94ac1903186edb0f1b211592cf9c787a59	matched reference
+web/radio-sdr-sw.js	5470	01848e64ccb1ccef18151d53810f50aefd8e59689267bda94d63ffd055f389db	deployed copy; reference not available
+web/radio-sdr.webmanifest	565	5722dc67bef339120899b9b757bcec529b703d6fc103f71c7a9bbb16b6318e46	deployed copy; reference not available
+web/icon-192.png	8084	0bd92401f07f1416781e1276c53d5d197f2f02b9530d9425e3c271dd60bf4d25	deployed copy; reference not available
+web/icon-512.png	20111	e2da096b0efed9e7bcd681db6c3704303ec6c179bc4d55452d585f58a4d0825c	deployed copy; reference not available
+web/servers.json	68846	c2c35275ba4f28811a4099b4882af6a8b13a088188fffbd493914174b824da5b	deployed copy; reference not available
+web/frequencies.json	657574	367ff4560955911a12c47d3f39787e8349dca3792ba17aea63a51e32d986109b	deployed copy; reference not available
