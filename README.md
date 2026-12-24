@@ -1,7 +1,7 @@
 # SpectraHub
 
-> Repository preparation snapshot — not yet a complete public release.
-> The author has selected GPL-3.0-only for the SpectraHub code he has the right to license. Complete the publication checklist before making this repository public.
+> Source snapshot of PUBLIC V091, for technical review and contributions.
+> This is not a complete standalone distribution or an attestation of complete corresponding source. Known gaps are documented below.
 
 SpectraHub is a web-based multi-protocol SDR reception console developed by
 Christophe Suarez (F5PGP). Its aim is an intuitive listening experience,
@@ -21,21 +21,21 @@ I believe transparency about the development process is important. Constructive 
 
 ## Repository layout
 
-- `web/` — public console candidate V091 (V090 with automatic squelch)
+- `web/` — public console V091 (V090 with automatic squelch)
   and source download page, including the recovered WDSP runtime binaries,
   RF decoder binaries, HFtools modules and PWA assets. The source copy and
   ZIP under web/sources/ are deployable release artifacts.
 - `dsp/` — recovered WDSP Standard, CW Standard, NR2 SIMD and FFTW
   source trees, model files, modifications, and build recipes.
 - `THIRD_PARTY_NOTICES.md` — tracked component attribution and open items.
-- `PUBLICATION-CHECKLIST.md` — unresolved items before public release.
+- `PUBLICATION-CHECKLIST.md` — remaining source and validation work.
 
 This repository snapshot is not yet a standalone installation. The
 receiver catalogue and frequency data are deliberately withheld pending
 a provenance and redistribution review. The exact local Zstandard decoder
 sources, remaining third-party provenance, reproducible builds and complete
 installation/reception validation also remain open. See the deployment
-and HFtools audit reports and the publication checklist.
+and HFtools audit reports and the publication checklist. The historical Zstandard binaries are retained unchanged; their Go 1.23.2 runtime and probable standard-library origin have been identified, but the original local adapter sources have not been recovered. No replacement binaries have been integrated.
 
 ## Local inspection
 

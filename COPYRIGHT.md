@@ -18,6 +18,6 @@ The receiver catalogue, frequency directory, third-party media and any
 other independently licensed materials are not relicensed by this notice.
 No rights to third-party marks or identity are granted.
 
-This private preparation snapshot is not a full legal clearance or an
-attestation of complete corresponding source. Review the publication
-checklist before making the repository public.
+This source snapshot is not a full legal clearance or an attestation of
+complete corresponding source. See the publication checklist for remaining
+source, provenance, and validation work.

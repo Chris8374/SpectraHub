@@ -33,6 +33,18 @@ The maintainer confirms the two source ZIP downloads on spectrahub.fr
 work after correction of the web-server access rules. These downloads were
 not independently re-verified in this review.
 
+## Additional decoder and notice review
+
+Both historical decoder SHA-256 values match the values recorded on
+11 December 2026. Go 1.23.2 was identified from their embedded build data.
+The two original local main.go files have not been recovered. Direct
+synthetic tests of both historical binaries passed. The names and symbols
+of the Zstandard files point strongly to Go's internal/zstd implementation;
+local changes cannot be ruled out. The exact upstream Go and Emscripten
+notices are now included. The maintainer has elected to retain the
+historical decoders. No candidate decoder is included in this repository
+update.
+
 ## Remaining work
 
 - Recover exact sources and build recipes for phantom-zstd.wasm and

@@ -1,4 +1,4 @@
-# Before making the repository public
+# Publication and remaining source work
 
 - [x] Recover WDSP Standard / CW Standard / NR2 SIMD source archives.
 - [x] Recover FFTW 3.3.10 source tarball and build recipe.
@@ -8,8 +8,10 @@
 - [x] Compare the 12 supplied deployed DSP files with reference SHA-256 (12/12 match).
 - [x] Compare supplied deployed index.html with PUBLIC V091 (identical).
 - [x] Identify and hash the two supplied Zstandard decoder binaries.
-- [ ] Resolve exact Zstandard decoder source/provenance; original sources missing.
-- [ ] Verify remaining Emscripten and Go license notices; preserve them alongside artifacts.
+- [x] Identify the original Go compiler, historical binary hashes and probable standard-library Zstandard origin; synthetic decompression tests passed.
+- [ ] Recover exact local Zstandard adapter sources and original build recipes; do not present new adapters as historical sources.
+- [x] Preserve Go 1.23.2 LICENSE and PATENTS and Emscripten 4.0.9/4.0.14 LICENSE and AUTHORS from the exact upstream versions.
+- [ ] Complete remaining generated-runtime and third-party notice inventory.
 - [x] Inventory supplied catalogue, frequencies, manifest/service worker and two icons.
 - [ ] Review catalogue/frequency data redistribution rights before committing the data.
 - [x] Recover both historical PWA PNGs (identical to supplied deployed icon-192/512 PNGs).
@@ -24,8 +26,9 @@
 - [ ] Verify build instructions by rebuilding and compare outputs where possible.
 - [x] Local browser smoke test with privately supplied data: seven pages load, six WASM binaries compile, nine local license links respond.
 - [ ] Test a standalone installation and real reception; public catalogue/frequency data not included.
-- [ ] Publish repository and tag a validated release; set homepage to spectrahub.fr.
-- [ ] Update the website's license page with the actual repository URL.
+- [ ] Maintainer reviews actual repository history for private material and decides visibility.
+- [ ] Tag a complete release only after source, rights and standalone validation gaps are resolved; set homepage to spectrahub.fr.
+- [ ] After visibility change, update the website license page and verify the actual public repository and notice downloads.
 
 See [DEPLOYED-AUDIT-V091.md](DEPLOYED-AUDIT-V091.md) and [HFTOOLS-AUDIT-V091.md](HFTOOLS-AUDIT-V091.md) for precise evidence and limitations.
 

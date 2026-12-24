@@ -1,0 +1,13 @@
+Go 1.23.2: LICENSE and PATENTS, extracted from official SDK archive
+https://dl.google.com/go/go1.23.2.linux-amd64.tar.gz
+SHA-256: 542d3c1705f1c6a1c5a80d5dc62e2e45171af291e755d591c5e6531ef63b454e
+Verified against official Go release metadata.
+https://github.com/golang/go/tree/go1.23.2
+
+Emscripten LICENSE and AUTHORS: upstream tag 4.0.9 and 4.0.14.
+The corresponding files are byte-identical across those two tags.
+https://github.com/emscripten-core/emscripten/tree/4.0.9
+https://github.com/emscripten-core/emscripten/tree/4.0.14
+
+These notices retain their original upstream texts and are not relicensed
+by SpectraHub. Additional transitive notices remain under review.
