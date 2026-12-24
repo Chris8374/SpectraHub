@@ -14,10 +14,11 @@
 - [ ] Review catalogue/frequency data redistribution rights before committing the data.
 - [x] Recover both historical PWA PNGs (identical to supplied deployed icon-192/512 PNGs).
 - [x] Inventory HFtools/WEFAX deployed modules; recover FT8 source ZIP from matching historical archives.
-- [ ] Verify remaining HFtools provenance, actual public FT8 source availability, exact deployed PWA PNGs, and full build/reception.
+- [x] Author reports uploading ft8ts-source.zip to the public website.
+- [ ] Verify its actual public download and remaining HFtools provenance, deployed PWA PNGs, and full build/reception.
 - [ ] Check third-party provenance and any license compatibility questions.
-- [ ] Decide overall program license with the author; do not assume the absence
-      of a root LICENSE removes third-party or copyleft obligations.
+- [x] Author selects GPL-3.0-only for original SpectraHub software he has the right to license; preserve third-party terms.
+- [ ] Complete compatibility and provenance review, including any AGPL code reuse.
 - [ ] Review public source and history for secrets and private information.
 - [ ] Verify build instructions by rebuilding and compare outputs where possible.
 - [ ] Test standalone install locally before opening the repository.
