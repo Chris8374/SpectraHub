@@ -1,0 +1,13 @@
+path	sha256	reference
+nr-live-v01/wdsp.js	8bae0d15e548858d4398d6c98b2fb0896325550e54cb1eec09dc24582db2e60c	historical site archive 2026-12-11
+nr-live-v01/worker.js	1300ec7b28cdc522da55300fc7225f56500207879818326efe901d606b3a34f0	historical site archive 2026-12-11
+nr-live-v01/wdsp.wasm	82d6ebeff46066e248e16a60735553bff425c81899ea57b412f6da3b7ebd2c01	historical site archive 2026-12-11
+nr-lab-cw-v01/wdsp-cw-standard.js	45ea815164493ce3dea517d44da297b730272600f389daefce2037afbada4c8a	historical site archive 2026-12-11
+nr-lab-cw-v01/worker-live.js	4ef2c963c952db3f5c6f9178901f1ca0cd129ab9e69096d8efa20960a14e1482	historical site archive 2026-12-11
+nr-lab-cw-v01/wdsp-cw-standard.wasm	c1527eb542c1f14514bed9e443761bfaad66e0676a206be716e386e22911d2c2	historical site archive 2026-12-11
+nr2-simd-v047/moteur.js	d21feb333af779e3089d10f751d8cb53969ff72b9c3332ada7b78daf893c64ad	V047 delivery 2026-12-20
+nr2-simd-v047/wdsp-scalaire.wasm	71d508f107bd48c99c60e9008840de1b6612525c3da9238a2f96f19a811646be	V047 delivery 2026-12-20
+nr2-simd-v047/wdsp-simd.wasm	93f4e3db2fd035b5be7ebe6ea9a25c8767f6335028182a22eebf8ba65b3800f1	V047 delivery 2026-12-20
+nr2-simd-v047/wdsp.js	226f5555dfdd8faa0ed15e51ab768d617ac5a43b49fa0ae9ff8a4f86307bbd22	V047 delivery 2026-12-20
+nr2-simd-v047/worker-sequentiel.js	60ec098dca40438d3db5c51ee6540d525aab9d6f31c0ff4971f244bf79323879	V047 delivery 2026-12-20
+nr2-simd-v047/worker.js	abb52023bb0361a902e0bc04e18a5c4dab53eda794c9aaf96b0450dff1569718	V047 delivery 2026-12-20
