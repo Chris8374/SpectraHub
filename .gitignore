@@ -1,0 +1,20 @@
+# Private material / generated files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+.DS_Store
+__MACOSX/
+LAB-PRIVATE/
+*LAB-V*.html
+*.wav
+*.webm
+*.mp4
+*.iq
+build/
+
+# Release downloads
+web/sources/*.zip
+web/sources/SpectraHub-PUBLIC-*.html
