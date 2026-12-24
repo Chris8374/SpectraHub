@@ -1,0 +1,265 @@
+:root { color-scheme:light; --navy:#132a39; --dark:#1b3443; --accent:#117d61; --edge:#c6d2d9; --ink:#1b2b33; --muted:#5c6f7a; --bg:#f1f5f7; }
+*{box-sizing:border-box}
+html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select{font:inherit}
+button{cursor:pointer;touch-action:manipulation;min-height:43px;padding:10px 15px;border-radius:8px;border:1px solid #aebec7;font-weight:700;background:white;color:var(--dark)}
+button:disabled{opacity:.38;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f2a734;outline-offset:2px}
+[hidden]{display:none!important}
+.topbar{padding:11px max(15px,calc((100vw - 1220px)/2));background:var(--navy);color:white;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;gap:9px;align-items:center}.brand-mark{display:grid;place-items:center;width:35px;height:35px;border:1px solid #79d7bd;border-radius:8px;color:#82e0be;font-size:22px}
+.brand strong{font-size:18px;letter-spacing:.03em}.brand strong span{color:#8bd8c2}.brand small{display:block;font-size:10px;color:#c3d4dd}
+.private{font-size:11px;color:#c3d4dd}
+.app{max-width:1240px;padding:12px 18px 24px;margin:auto}
+.primary-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.primary-controls .state{font-weight:700;font-size:12px;color:#3c5665;margin-left:auto;white-space:nowrap}
+.btn-play{background:#147e61;color:white;border-color:#147e61}.btn-stop{background:#8d343d;color:white;border-color:#8d343d}.btn-save{background:#285b7f;color:white;border-color:#285b7f}.btn-alt{background:#fff;color:var(--dark)}
+.fax-panel{background:#fff;border:1px solid var(--edge);border-radius:10px;overflow:hidden;box-shadow:0 1px 4px #122c3a0f}
+.fax-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 13px;border-bottom:1px solid var(--edge)}
+.fax-heading h1{margin:0 0 3px;font-size:15px}.fax-heading span{color:var(--muted);font-size:12px}.fax-heading button{min-height:35px;padding:7px 11px}
+.canvas-scroll{height:min(65vh,660px);height:min(65dvh,660px);overflow:auto;background:#e4ebef;padding:9px}
+.fax-paper{position:relative;background:#fff;min-height:100%;width:100%;box-shadow:0 1px 7px #2c415b1c;overflow:hidden}
+#image{display:none;width:100%;height:auto;image-rendering:auto;vertical-align:top}
+.empty{min-height:280px;height:100%;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;padding:20px 30px;color:#5c7786}
+.empty strong{font-size:18px;color:#31495a}.empty span:last-child{max-width:320px;line-height:1.5}.empty-symbol{color:#9ab1c0;font-size:76px;line-height:1}
+.fax-foot{display:flex;align-items:center;justify-content:flex-start;gap:25px;padding:10px 13px;border-top:1px solid var(--edge);background:#f9fbfc;flex-wrap:wrap}
+.fax-foot strong{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}.fax-foot span{color:var(--muted);font-size:12px}
+.stat{display:flex;align-items:center;gap:8px}.meter-wrap{display:flex;align-items:center;gap:8px;flex:1;max-width:300px;min-width:155px}
+.meter{height:9px;background:#d7e0e5;border-radius:9px;overflow:hidden;flex:1}.meter-fill{height:100%;background:#1f9b70;width:0;transition:width .25s}
+.last-line{padding:5px 13px 10px;border-top:1px solid #dbe4e9}.last-line span{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+#lastLine{display:block;width:100%;height:16px;border:1px solid #dce5ea;image-rendering:pixelated}
+.status{display:flex;align-items:flex-start;gap:9px;padding:10px 2px;font-size:12px;color:#496172;line-height:1.5;min-height:38px}
+.dot{width:9px;height:9px;background:#91a3ae;flex-shrink:0;border-radius:50%;margin-top:4px}.dot.active{background:#188e63}.dot.error{background:#c24646}
+.settings-area{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.settings{border:1px solid var(--edge);border-radius:9px;background:#fff;min-width:0;overflow:hidden}
+.settings summary{cursor:pointer;padding:14px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;touch-action:manipulation}
+.settings summary::-webkit-details-marker{display:none}.settings[open] .expand{transform:rotate(180deg)}.expand{color:#6a8592;transition:transform .15s}
+.settings-content{padding:0 14px 15px;border-top:1px solid #e3eaee}.settings-content p{line-height:1.55}
+.settings-content label{display:block;font-weight:700;font-size:12px;margin-top:14px;margin-bottom:6px}
+.settings-content select,.settings-content input[type=number],.settings-content input[type=file]{width:100%;border:1px solid #a8bac4;border-radius:6px;background:white;color:var(--ink);min-height:43px;padding:8px}
+.settings-content input[type=range]{width:100%;accent-color:#147e61}.settings-content button{margin-top:9px}.settings-content hr{border:0;border-top:1px solid #e1e9ed;margin:16px 0 2px}.settings-content .tip{font-size:12px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.settings-content label.checkbox{display:flex;align-items:flex-start;gap:9px;font-weight:500;cursor:pointer;line-height:1.45}.checkbox input{width:18px;height:18px;accent-color:#147e61;flex-shrink:0}
+footer{color:#667e8b;font-size:11px;text-align:center;padding:12px}
+@media(max-width:700px){
+ .topbar{padding:8px 12px}.private{display:none}.app{padding:8px 8px 20px}
+ .primary-controls{gap:6px;flex-wrap:nowrap;margin-bottom:8px}.primary-controls button{min-height:42px;padding:8px 11px;font-size:13px;white-space:nowrap}
+ .primary-controls .state{display:none}.primary-controls #resumeAudio:not([hidden]){position:fixed;bottom:14px;left:10px;right:10px;z-index:20;box-shadow:0 2px 14px #1b354566;background:#ffedb0}
+ .fax-heading{padding:8px 10px}.fax-heading h1{font-size:14px}.fax-heading span{font-size:11px}
+ .canvas-scroll{height:58vh;height:58dvh;padding:5px}.empty{min-height:250px}.fax-foot{gap:8px;padding:8px 9px;justify-content:space-between}.meter-wrap{min-width:100px;max-width:none;flex:1}.stat{gap:4px}.stat span{font-size:11px}.stat strong,.meter-wrap strong{font-size:12px}
+ .settings-area{grid-template-columns:1fr;gap:7px}.settings summary{padding:12px 14px}.status{padding:8px 5px;min-height:47px}
+}
+@media(max-width:340px){.primary-controls button{font-size:12px;padding:7px 8px}.fax-foot{gap:5px}.meter-wrap{min-width:80px}}
+
+.fax-tools{display:flex;gap:6px;align-items:center}.fax-tools button{white-space:nowrap}.canvas-scroll.zoomed .fax-paper{width:var(--fax-width,1810px);min-width:100%}.canvas-scroll.zoomed #image{width:var(--fax-width,1810px);max-width:none}
+@media(max-width:700px){.fax-tools button{font-size:12px;padding:6px 8px}.fax-heading h1{font-size:13px}}
+
+/* Interface simplifiée : accès aux réglages uniquement par la roue crantée. */
+.btn-settings {display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;min-height:43px;padding:7px;border:1px solid #aebec7;background:#fff;color:#1b3443}
+.btn-settings svg {display:block;flex:none}
+.settings-dialog {position:fixed;inset:0;margin:auto;padding:0;width:min(900px,calc(100vw - 24px));max-width:900px;max-height:min(90vh,900px);max-height:min(90dvh,900px);border:1px solid var(--edge);border-radius:14px;background:#f1f5f7;color:var(--ink);box-shadow:0 16px 65px #101f2b66;overflow:hidden}
+.settings-dialog[open]{display:block}
+.settings-dialog::backdrop {background:rgba(12,29,42,.65)}
+.settings-dialog-shell {display:flex;flex-direction:column;inline-size:100%;block-size:min(90vh,900px);block-size:min(90dvh,900px);max-block-size:min(90vh,900px);max-block-size:min(90dvh,900px);min-block-size:0;overflow:hidden}
+.settings-dialog-header {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 17px;border-bottom:1px solid var(--edge);background:white;flex:none;position:sticky;top:0;z-index:2}
+.settings-dialog-header h2 {margin:0;font-size:17px}
+.settings-dialog .btn-close {width:43px;height:43px;min-height:43px;padding:0;font-size:20px;line-height:1;flex:none}
+.settings-dialog .settings-area {display:flex;flex-direction:column;gap:12px;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;padding:12px 12px calc(26px + env(safe-area-inset-bottom));flex:1 1 auto;min-height:0;block-size:100%;align-content:normal;scrollbar-gutter:stable both-edges}
+.settings-dialog .settings{flex:0 0 auto}
+.settings-dialog .settings-content{overflow:visible}
+body.settings-modal-open {overflow:hidden}
+@media(max-width:700px) {
+ .settings-dialog {width:calc(100vw - 12px);max-height:calc(100dvh - 16px);border-radius:10px}
+ .settings-dialog-shell {block-size:calc(100dvh - 16px);max-block-size:calc(100dvh - 16px)}
+ .settings-dialog .settings-area {padding:8px 8px calc(24px + env(safe-area-inset-bottom));gap:8px}
+ .settings-dialog-header {padding:7px 10px 7px 14px}
+ .primary-controls .btn-settings {width:42px;min-width:42px;flex-basis:42px;padding:7px}
+}
+@media(max-width:340px) {.primary-controls .btn-settings {width:40px;min-width:40px;flex-basis:40px;padding:6px}}
+
+/* ===== v0.5 : interface plein écran, ergonomie mobile-first ; DSP inchangé ===== */
+:root {--app-top:#102a37;--app-border:#ccd7de;--app-bg:#e9eef2}
+html,body{height:100%;width:100%;overscroll-behavior:none}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--app-bg)}
+.topbar{flex:0 0 auto;width:100%;height:52px;min-height:52px;padding:5px max(12px,env(safe-area-inset-right)) 5px max(12px,env(safe-area-inset-left));background:var(--app-top)}
+.brand-mark{width:31px;height:31px;border-radius:7px;font-size:19px}
+.brand strong{font-size:16px;line-height:1.15}
+.brand small{font-size:10px;line-height:1.15;color:#b4ccd4;margin-top:2px}
+.topbar-actions{display:flex;align-items:center;gap:7px}
+.topbar-actions button{min-height:37px;height:37px;border:1px solid #54727e;color:#ecfaf9;background:#244452;padding:6px 11px;box-shadow:none}
+.mode-toggle{display:flex;align-items:center;gap:10px}
+.fullscreen-toggle{display:flex;align-items:center;justify-content:center;width:40px;padding:5px!important}
+.app{flex:1;display:flex;flex-direction:column;min-height:0;width:100%;max-width:none;margin:0;padding:7px max(7px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));overflow:hidden}
+.primary-controls{flex:0 0 auto;display:flex;flex-wrap:nowrap;gap:7px;margin:0 0 7px;min-height:44px}
+.primary-controls button{min-height:44px;height:44px;border-radius:8px;padding:7px 15px}
+.primary-controls .state{white-space:nowrap;font-size:12px}
+.fax-panel{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;border-radius:8px;border-color:var(--app-border);box-shadow:none}
+.fax-heading{flex:0 0 auto;min-height:32px;padding:6px 11px;gap:14px}
+.fax-heading h1{margin:0;font-size:13px;font-weight:750;white-space:nowrap}
+.fax-heading #imageMeta{font-size:11px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.canvas-scroll{flex:1;min-height:0;height:auto;max-height:none;overflow:auto;overscroll-behavior:contain;background:#d9e2e8;padding:5px}
+.fax-paper{min-height:100%;width:100%;box-shadow:0 0 0 1px #c5d1d8}
+#image{max-width:100%;width:100%;height:auto}
+.fax-foot{flex:0 0 auto;min-height:37px;padding:7px 12px;gap:10px 20px}
+.fax-foot strong{font-size:12px}
+.fax-foot span{font-size:11px}
+.last-line{display:none!important}
+.status{flex:0 0 auto;min-height:26px;padding:5px 7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.status #message{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mode-dialog{position:fixed;inset:0;margin:auto;padding:0;width:min(480px,calc(100vw - 16px));max-height:min(86dvh,700px);overflow:auto;background:#f1f5f7;border:1px solid var(--edge);border-radius:14px;color:var(--ink);box-shadow:0 12px 45px #0005}
+.mode-dialog::backdrop{background:#0c1d2aad}
+.mode-head{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:#fff;border-bottom:1px solid #d9e2e7}
+.mode-head h2{font-size:17px;margin:0}.mode-head button{min-height:38px;width:38px;padding:3px}
+.mode-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:14px}
+.mode-entry{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:89px;text-align:left;border:1px solid #c3d3db;border-radius:9px;background:#fff;padding:12px}
+.mode-entry strong{font-size:18px;color:#173c47}.mode-entry small{font-size:11px;color:#56707a;font-weight:500;line-height:1.4}
+.mode-entry.active{background:#e7faf2;border-color:#2d966c}
+.mode-entry:disabled{opacity:.64;cursor:not-allowed}
+.mode-note{margin:0;padding:1px 14px 16px;font-size:12px;line-height:1.4;color:#617481}
+.settings-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;padding-bottom:4px}
+.settings-dialog{z-index:200}.mode-dialog{z-index:200}
+@media(max-width:700px){
+ .topbar{height:47px;min-height:47px;padding:4px 10px}
+ .brand{gap:7px}.brand-mark{width:27px;height:27px;font-size:17px}
+ .brand strong{font-size:14px}.brand small{font-size:9px;max-width:175px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ .topbar-actions{gap:5px}.topbar-actions button{min-height:35px;height:35px;font-size:12px}
+ .mode-toggle{gap:5px;padding:6px 8px!important}.fullscreen-toggle{width:36px!important}
+ .app{padding:5px 5px max(5px,env(safe-area-inset-bottom))}
+ .primary-controls{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.78fr) 43px;gap:5px;margin-bottom:5px;min-height:43px}
+ .primary-controls button{min-width:0;padding:5px 7px;font-size:13px;overflow:hidden;text-overflow:ellipsis;height:43px;min-height:43px}
+ .primary-controls .btn-settings{width:43px;min-width:43px;flex-basis:auto}
+ .primary-controls .state{display:none}
+ .primary-controls #resumeAudio:not([hidden]){position:fixed;bottom:16px;left:12px;right:12px;width:calc(100vw - 24px);z-index:60;background:#ffedb0;box-shadow:0 3px 12px #1236}
+ .fax-heading{min-height:29px;padding:4px 8px}
+ .fax-heading h1{font-size:12px}
+ .fax-heading #imageMeta{font-size:10px;max-width:50%}
+ .canvas-scroll{height:auto!important;max-height:none!important;padding:3px}
+ .fax-foot{flex-wrap:nowrap;gap:6px;padding:5px 7px;min-height:33px;overflow:hidden}
+ .fax-foot .stat{gap:4px;min-width:0}.fax-foot .stat span{display:none}.fax-foot .stat strong{font-size:11px;overflow:hidden;text-overflow:ellipsis}
+ .fax-foot .meter-wrap{min-width:50px;max-width:none;flex:1 1 auto;gap:4px}
+ .fax-foot .meter-wrap>span{display:none}.meter{min-width:26px}.meter-wrap strong{font-size:10px}
+ .status{font-size:11px;min-height:25px;padding:4px 5px}
+ .mode-list{gap:7px;padding:10px}.mode-entry{min-height:80px;padding:10px}
+}
+@media(max-width:350px){
+ .brand small{display:none}.brand strong{font-size:13px}
+ .primary-controls button{font-size:12px;padding:5px 4px}
+ .topbar-actions button{font-size:11px}
+ .fax-foot .stat:nth-child(2){display:none}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .topbar{height:40px;min-height:40px}.primary-controls{min-height:38px}.primary-controls button{min-height:38px;height:38px}
+ .fax-foot{min-height:28px;padding:3px 7px}.status{display:none}
+}
+/* État radio compact : garder les indicateurs vraiment utiles lisibles sur téléphone. */
+@media(max-width:700px){
+ .fax-foot{justify-content:space-between;gap:6px}
+ .fax-foot .meter-wrap{flex:0 1 92px;min-width:62px;max-width:110px}
+ .fax-foot .stat:nth-child(2){display:none}
+ .fax-foot .stat:nth-child(3)>span,.fax-foot .stat:nth-child(4)>span{display:inline;font-size:10px}
+ .fax-foot .stat:nth-child(5){display:none}
+ .fax-foot .stat:nth-child(3)>span{font-size:0}
+ .fax-foot .stat:nth-child(3)>span::after{content:'Lignes';font-size:10px}
+ .fax-foot .stat:nth-child(4)>span{font-size:0}
+ .fax-foot .stat:nth-child(4)>span::after{content:'Sync';font-size:10px}
+}
+
+/* v0.5a — affichage discret de la protection contre la veille. */
+.status #message{flex:1 1 auto;min-width:0}
+.wake-indicator{flex:0 0 auto;align-self:center;max-width:42%;white-space:nowrap;border:1px solid #b7c6cf;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;line-height:1.4;color:#465c69;background:#e2eaf0}
+.wake-indicator[data-wake-state="active"]{color:#146448;border-color:#80c4a6;background:#e0f5eb}
+.wake-indicator[data-wake-state="denied"],.wake-indicator[data-wake-state="unsupported"],.wake-indicator[data-wake-state="lost"]{color:#8b4d20;border-color:#dabb86;background:#fff1d4}
+.wake-indicator[data-wake-state="background"]{color:#8b4d20;border-color:#dabb86;background:#fff1d4}
+@media(max-width:700px){.wake-indicator{font-size:10px;padding:2px 6px;max-width:40%}}
+
+/* v0.5b — téléphone en paysage : la carte agrandit sans rotation des pixels.
+   La géométrie du canvas est conservée par CSS ; l'utilisateur peut défiler
+   verticalement la carte, sans recadrage ni transformation 90 degrés. */
+@media (orientation: landscape) and (max-height: 650px) {
+  html, body {height:100%;height:100dvh;overflow:hidden}
+  .topbar {
+    height:34px;min-height:34px;
+    padding:2px max(6px,env(safe-area-inset-right)) 2px max(6px,env(safe-area-inset-left));
+  }
+  .brand{gap:6px}
+  .brand-mark{width:24px;height:24px;font-size:15px}
+  .brand strong{font-size:13px}
+  .brand small{display:none}
+  .topbar-actions{gap:5px}
+  .topbar-actions button{min-height:29px;height:29px;padding:2px 8px;font-size:12px}
+  .fullscreen-toggle{width:32px!important}
+  .app{
+    padding:2px max(4px,env(safe-area-inset-right)) max(2px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
+    min-height:0;flex:1;
+  }
+  .primary-controls{
+    display:flex;flex-wrap:nowrap;gap:5px;
+    flex:0 0 auto;min-height:34px;height:34px;margin-bottom:2px;
+  }
+  .primary-controls button{
+    min-height:34px;height:34px;min-width:0;padding:3px 12px;font-size:12px;
+  }
+  .primary-controls .btn-settings{
+    flex:0 0 36px;width:36px;min-width:36px;min-height:34px;height:34px;padding:5px;
+  }
+  .primary-controls .btn-settings svg{width:20px;height:20px}
+  .primary-controls .state{display:none}
+  .fax-panel{min-height:0;flex:1;border-radius:3px}
+  .fax-heading{display:none}
+  .canvas-scroll{
+    height:auto!important;max-height:none!important;min-height:0;flex:1;
+    padding:1px;overflow:auto;overscroll-behavior:contain;
+  }
+  .fax-paper{width:100%;min-height:100%;box-shadow:none;overflow:hidden}
+  #image{
+    display:none;
+    width:100%;max-width:100%;height:auto;
+    transform:none;
+    image-rendering:auto;
+  }
+  .fax-foot{min-height:24px;padding:2px 7px;gap:7px;flex-wrap:nowrap}
+  .fax-foot .meter-wrap{max-width:105px;min-width:55px}
+  .fax-foot .stat:nth-child(2), .fax-foot .stat:nth-child(5){display:none}
+  .fax-foot .stat strong{font-size:11px}
+  .status{
+    flex:0 0 auto;display:flex!important;min-height:0;height:20px;
+    padding:1px 5px;font-size:10px;line-height:15px;
+  }
+  .status .dot{width:6px;height:6px;margin-top:4px}
+  .status #message{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .wake-indicator{font-size:9px;padding:0 5px}
+  .empty{min-height:0;padding:7px 18px;gap:5px}
+  .empty-symbol{font-size:39px}
+  .empty strong{font-size:13px}
+  .empty span:last-child{font-size:11px;max-width:440px}
+  .settings-dialog{max-height:calc(100dvh - 8px)}
+  .settings-dialog-shell{block-size:calc(100dvh - 8px);max-block-size:calc(100dvh - 8px)}
+  .mode-dialog{max-height:calc(100dvh - 8px)}
+}
+/* Sur appareil très bas, priorité absolue à la carte. */
+@media (orientation: landscape) and (max-height: 365px) {
+  .status{display:none!important}
+  .topbar{height:30px;min-height:30px}
+  .topbar-actions button{height:27px;min-height:27px}
+}
+
+/* v0.5c : rotation de présentation uniquement, sans rééchantillonnage du canvas brut. */
+.canvas-scroll .fax-paper.is-rotated,
+.canvas-scroll.zoomed .fax-paper.is-rotated {
+  position:relative;
+  min-width:0;
+  min-height:0;
+  max-width:none;
+  flex:0 0 auto;
+  overflow:visible;
+  box-sizing:border-box;
+}
+.canvas-scroll .fax-paper.is-rotated #image {
+  display:block;
+  position:absolute;
+  left:0;top:0;
+  max-width:none;
+  transform-origin:0 0;
+  image-rendering:auto;
+  vertical-align:top;
+}

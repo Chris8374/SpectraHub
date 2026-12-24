@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102a37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HFtools FT8">
+<meta name="description" content="Récepteur et décodeur FT8 HTML5 autonome. Le décodage reste sur l'appareil.">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=05f-ref">
+<link rel="stylesheet" href="settings-mobile-v05f.css?v=05f-ref">
+<link rel="stylesheet" href="ft8.css?v=0202">
+<title>HFtools — FT8 laboratoire V0.2a</title>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><span class="brand-mark" aria-hidden="true">◉</span><div><strong>HF<span>tools</span></strong><small>Décodeurs HF · FT8 V0.2a labo</small></div></div>
+ <div class="topbar-actions">
+  <button id="modeToggle" class="mode-toggle" type="button" aria-label="Choisir le mode radio" aria-haspopup="dialog" aria-controls="modeDialog"><span>FT8</span><span aria-hidden="true">⌄</span></button>
+  <button id="fullscreenToggle" class="fullscreen-toggle" type="button" aria-label="Passer en plein écran" title="Plein écran"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4M21 16v4a1 1 0 0 1-1 1h-4"/></svg></button>
+ </div>
+</header>
+<main class="app" id="appRoot">
+ <section class="primary-controls" aria-label="Commandes de réception">
+  <button id="start" class="btn-play" type="button">▶ Recevoir</button><button id="sdrStart" class="btn-play" type="button" hidden>▶ Décoder le SDR</button>
+  <button id="stop" class="btn-stop" type="button" disabled>■ Arrêter</button>
+  <button id="save" class="btn-save" type="button" disabled>↓ TXT</button>
+  <button id="settingsToggle" class="btn-settings" type="button" aria-label="Ouvrir les réglages" aria-haspopup="dialog" aria-controls="settingsDialog" title="Réglages"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.86 1.86-.06-.06A1.7 1.7 0 0 0 16 18.4a1.7 1.7 0 0 0-1.1 1.57V21H9.1v-1.03A1.7 1.7 0 0 0 8 5.6a1.7 1.7 0 0 0 1.1-1.57V3h5.8v1.03A1.7 1.7 0 0 0 16 5.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.86 1.86-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.57 1.1H22v3.8h-1.03A1.7 1.7 0 0 0 19.4 15Z"/></svg></button>
+  <span id="state" class="state" role="status">Prêt</span>
+ </section>
+ <section class="fax-panel" aria-labelledby="ft8Title">
+  <div class="fax-heading"><h1 id="ft8Title">Messages reçus · FT8</h1><span id="slotLabel">Cycle UTC : —</span></div>
+  <div class="ft8-content">
+   <div class="ft8-slot" aria-label="Progression du cycle FT8"><div id="slotProgress"></div></div>
+   <div class="ft8-waterfall"><canvas id="spectrum" width="960" height="164" aria-label="Waterfall de 200 à 3 000 hertz"></canvas><div class="ft8-axis"><span>200 Hz</span><span>1 000</span><span>2 000</span><span>3 000 Hz</span></div></div>
+   <div class="ft8-grid-wrap"><table class="ft8-grid"><thead><tr><th>UTC</th><th>SNR</th><th>Δt</th><th>Hz</th><th>Message FT8 décodé</th></tr></thead><tbody id="messages"><tr id="noMessages"><td colspan="5" class="ft8-empty">En attente de réception. Une trame complète est décodée toutes les 15 secondes.</td></tr></tbody></table></div>
+  </div>
+  <div class="fax-foot">
+   <div class="meter-wrap"><span>Micro</span><div class="meter" role="presentation"><div id="meterFill" class="meter-fill"></div></div><strong id="level">—</strong></div>
+   <div class="stat"><span>Moteur</span><strong id="engineState">Non chargé</strong></div>
+   <div class="stat"><span>Messages</span><strong id="count">0</strong></div>
+   <div class="stat"><span>Prochain slot</span><strong id="slotState">—</strong></div>
+  </div>
+ </section>
+ <div class="status" role="status" aria-live="polite"><span id="dot" class="dot"></span><span id="message">Prêt. La réception peut commencer.</span><span id="wakeIndicator" class="wake-indicator" hidden aria-label="Maintien de l’écran"></span></div>
+ <dialog id="modeDialog" class="mode-dialog" aria-labelledby="modeTitle"><div class="mode-head"><h2 id="modeTitle">Modes radio</h2><button id="modeClose" class="btn-close" aria-label="Fermer le choix de mode" type="button">✕</button></div><div class="mode-list" id="modeList"></div><p class="mode-note">HFtools : une même interface pour tous les modes. CW désactivé pour le moment.</p></dialog>
+ <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsDialogTitle">
+  <div class="settings-dialog-shell"><div class="settings-dialog-header"><h2 id="settingsDialogTitle">Réglages FT8</h2><button id="settingsClose" type="button" class="btn-close" aria-label="Fermer les réglages">✕</button></div>
+   <section class="settings-area" aria-label="Options">
+    <details class="settings" open><summary>Moteur FT8 et essais <span class="expand">▾</span></summary><div class="settings-content">
+     <p class="tip">Moteur <strong>ft8ts</strong> local, licence GPLv3. Aucun téléchargement de bibliothèque externe. Aucun audio envoyé à un serveur.</p>
+     <button id="loadEngine" class="btn-alt" type="button">Vérifier / charger le moteur</button>
+     <button id="demo" class="btn-alt" type="button">Essai connu : CQ F5PGP JN33</button>
+     <button id="sample" class="btn-alt" type="button">Décoder un WAV FT8 réel (référence)</button>
+     <p id="testFeedback" class="ft8-test-feedback" role="status" aria-live="polite">Le résultat du test sera affiché ici, sans quitter les réglages.</p>
+     <p id="engineNote" class="tip">Le moteur reste local au navigateur. Tester la démonstration avant la réception microphone.</p>
+    </div></details>
+    <details class="settings"><summary>Source audio et fichier <span class="expand">▾</span></summary><div class="settings-content">
+     <p class="tip">Sur Android et ordinateur : ouvrir en HTTPS et autoriser le microphone. Le décodage FT8 se fait à la fin de chaque période de 15 secondes.</p>
+     <label for="device">Microphone / entrée audio</label><select id="device"><option value="">Périphérique par défaut</option></select>
+     <button id="permissions" class="btn-alt" type="button">Autoriser / rechercher les entrées</button>
+     <label for="file">Décoder un enregistrement audio</label><input id="file" type="file" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a">
+     <button id="decodeFile" class="btn-alt" type="button">Décoder le fichier sélectionné</button>
+     <p id="fileInfo" class="tip"></p>
+    </div></details>
+    <details class="settings"><summary>Décodage <span class="expand">▾</span></summary><div class="settings-content">
+      <div class="ft8-fields"><div><label for="freqLow">Fréquence audio basse (Hz)</label><input id="freqLow" type="number" min="100" max="2800" step="50" value="200"></div><div><label for="freqHigh">Fréquence audio haute (Hz)</label><input id="freqHigh" type="number" min="500" max="4000" step="50" value="3000"></div></div>
+      <label for="depth">Profondeur</label><select id="depth"><option value="1">Rapide</option><option value="2" selected>Normale</option><option value="3">Approfondie (plus lente)</option></select>
+      <p class="tip">L'heure du téléphone doit être correctement synchronisée. Les émissions FT8 suivent les périodes UTC de 15 secondes.</p>
+    </div></details>
+    <details class="settings"><summary>Diagnostic et compatibilité <span class="expand">▾</span></summary><div class="settings-content">
+     <button id="diag" class="btn-alt" type="button">Exporter le diagnostic TXT</button>
+     <p class="tip">Firefox Android et navigateurs modernes : Web Worker, Web Audio API et AudioWorklet pour le microphone. HTTPS requis. Le maintien de l’écran dépend du navigateur et du système.</p>
+     <p class="tip">Pas de service worker PWA dans ce laboratoire. Aucun cache persistant ajouté aux autres modules.</p>
+     <p class="tip">ft8ts © e04, <a href="vendor/LICENSE-FT8TS.txt" target="_blank" rel="noopener">GPL-3.0</a> ; <a href="vendor/ft8ts-source.zip">sources complètes</a>.</p>
+    </div></details>
+    <footer class="settings-credits" aria-label="Signature HFtools">HFtools - F5PGP</footer>
+   </section>
+  </div>
+ </dialog>
+</main>
+<script src="ft8-app.js?v=0202" defer></script>
+<script src="hftools-menu.js?v=1" defer></script>
+
+<script>
+/* LAB ISOLÉ — navigation HFtools vers la fenêtre SDR, sans quitter le récepteur. */
+document.addEventListener('click',function(e){
+ const a=e.target.closest('a[href]');if(!a)return;
+ const u=new URL(a.href,location.href);
+ if(u.pathname==='/HFtools/'||u.pathname==='/HFtools/index.html'||/\/hftools-lab-v04\/(?:index.html)?$/.test(u.pathname)){
+   e.preventDefault();e.stopImmediatePropagation();
+   parent.postMessage({type:'F5PGP_HFTOOLS_HOME_V1'},location.origin);
+ }
+},true);
+</script>
+</body></html>

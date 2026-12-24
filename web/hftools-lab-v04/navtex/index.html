@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102a37">
+<meta name="description" content="Décodeur NAVTEX expérimental : SITOR-B 100 bauds, CCIR 476, décodage local dans le navigateur.">
+<title>HFtools — NAVTEX (laboratoire V0.1)</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./settings-mobile-v05f.css">
+<link rel="stylesheet" href="./navtex.css">
+<link rel="stylesheet" href="./navtex-tuning.css?v=navtex-v02h">
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" id="homeLink" href="../" title="Accueil HFtools" aria-label="Accueil HFtools" style="color:inherit;text-decoration:none"><span class="brand-mark" aria-hidden="true">◉</span><div><strong>HF<span>tools</span></strong><small>NAVTEX · labo v0.1</small></div></a>
+ <div class="topbar-actions">
+  <button id="modeToggle" class="mode-toggle" type="button" aria-label="Choisir le mode radio" aria-haspopup="dialog" aria-controls="modeDialog"><span>NAVTEX</span><span aria-hidden="true">⌄</span></button>
+  <button id="fullscreenToggle" class="fullscreen-toggle" type="button" aria-label="Passer en plein écran" title="Plein écran"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4M21 16v4a1 1 0 0 0-1 1h-4"/></svg></button>
+ </div>
+</header>
+<main class="app" id="appRoot">
+ <section class="primary-controls" aria-label="Commandes de réception">
+   <button id="start" class="btn-play" type="button">▶ Recevoir</button>
+   <button id="sdrStart" class="btn-play" type="button" hidden>▶ Décoder le SDR</button>
+   <button id="stop" class="btn-stop" type="button" disabled>■ Arrêter</button>
+   <button id="save" class="btn-save" type="button" disabled>↓ TXT</button>
+   <button id="settingsToggle" class="btn-settings" type="button" title="Réglages NAVTEX" aria-label="Ouvrir les réglages" aria-haspopup="dialog" aria-controls="settingsDialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.86 1.86-.06-.06A1.7 1.7 0 0 0 16 18.4a1.7 1.7 0 0 0-1.1 1.57V21H9.1v-1.03A1.7 1.7 0 0 0 8 18.4a1.7 1.7 0 0 0-1.88.34l-.06.06-1.86-1.86.06-.06A1.7 1.7 0 0 0 5.6 16a1.7 1.7 0 0 0-1.57-1.1H3V9.1h1.03A1.7 1.7 0 0 0 5.6 8a1.7 1.7 0 0 0-.34-1.88L5.2 6.06 7.06 4.2l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.1-1.57V2h3.8v1.03A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.86 1.86-.06.06A1.7 1.7 0 0 0 18.4 8a1.7 1.7 0 0 0 1.57 1.1H21v5.8h-1.03A1.7 1.7 0 0 0 18.4 16Z"/></svg></button>
+   <span id="state" class="state" role="status">Prêt</span>
+   <button id="resumeAudio" class="btn-alt" type="button" hidden>Activer audio</button>
+ </section>
+ <section class="fax-panel" aria-labelledby="navtexTitle">
+   <div class="fax-heading"><h1 id="navtexTitle">Messages NAVTEX · 518 kHz</h1><span id="imageMeta">SITOR-B · 100 bauds</span></div>
+   <div class="canvas-scroll" id="canvasScroll"><div class="fax-paper navtex-paper" id="navtexPaper">
+     <p id="emptyMessage" class="navtex-empty">Prêt à recevoir. Place le téléphone près du haut-parleur de ton récepteur ou utilise un enregistrement WAV dans les réglages.</p>
+     <section id="messageGroup" hidden><h2>Messages complets</h2><div class="navtex-messages" id="messages"></div></section>
+     <section class="navtex-current" aria-labelledby="previewTitle"><h2 id="previewTitle">Texte en cours · dernière fenêtre analysée</h2><pre id="livePreview">En attente d'un signal NAVTEX…</pre></section>
+     <p class="navtex-note">Laboratoire de réception : les messages issus d'enregistrements anciens ne sont pas des avertissements de navigation actuels.</p>
+   </div></div>
+   <div class="fax-foot">
+     <div class="meter-wrap"><span>Micro</span><div class="meter" role="presentation"><div class="meter-fill" id="meterFill"></div></div><strong id="level">—</strong></div>
+     <div class="stat"><span class="label-keep">BF</span><strong id="tone">Auto</strong></div>
+     <div class="stat"><span class="label-keep">Messages</span><strong id="lines">0</strong></div>
+     <div class="stat"><span class="label-keep">Synchro</span><strong id="syncState">Recherche</strong></div>
+     <div class="stat"><span class="label-keep">FEC</span><strong id="clockState">—</strong></div>
+   </div>
+   <div class="tuning" id="tuningWrap" hidden><canvas id="tuningCanvas" aria-hidden="true"></canvas><output id="tuningOut" class="tuning-out" data-state="none" aria-live="off">Accord : —</output></div>
+ </section>
+ <div class="status" role="status" aria-live="polite"><span class="dot" id="dot"></span><span id="message">Prêt. Choisir « Recevoir » ou un WAV dans les réglages.</span><span id="wakeIndicator" class="wake-indicator" hidden aria-label="Maintien de l’écran inactif"></span></div>
+ <dialog id="modeDialog" class="mode-dialog" aria-labelledby="modeTitle"><div class="mode-head"><h2 id="modeTitle">Modes radio</h2><button id="modeClose" class="btn-close" type="button" aria-label="Fermer le choix de mode">✕</button></div><div class="mode-list" id="modeList"></div><p class="mode-note" style="padding:0 14px 12px;color:#667e8b;font-size:12px">Chaque mode reste indépendant. Le logo HFtools ramène à l'accueil.</p></dialog>
+ <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsDialogTitle"><div class="settings-dialog-shell">
+   <div class="settings-dialog-header"><h2 id="settingsDialogTitle">Réglages NAVTEX</h2><button id="settingsClose" class="btn-close" type="button" aria-label="Fermer les réglages">✕</button></div>
+   <div class="settings-area">
+   <details class="settings" open><summary>Source audio et essais <span class="expand">▾</span></summary><div class="settings-content">
+     <p class="tip">Réception réelle : Mac/WebSDR sur ses haut-parleurs ; Firefox Android sur le téléphone ; autoriser le microphone. Le son ne quitte pas l'appareil.</p>
+     <label for="device">Microphone</label><select id="device"><option value="">Périphérique par défaut</option></select><button id="permissions" class="btn-alt" type="button">Autoriser / rechercher les entrées</button>
+     <hr><label for="file">Décoder un enregistrement WAV ou audio</label><input id="file" type="file" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a"><button id="decodeFile" class="btn-alt" type="button">Décoder le fichier choisi</button>
+     <button id="demo" class="btn-alt" type="button">Essai réel fourni : SA97 (518 kHz)</button>
+     <p id="fileStatus" aria-live="polite">Aucun fichier en cours.</p>
+   </div></details>
+   <details class="settings"><summary>Réglages NAVTEX <span class="expand">▾</span></summary><div class="settings-content">
+      <label for="center">Tonalité audio centrale</label>
+      <select id="center"><option value="auto" selected>Automatique (conseillé)</option><option value="1500">1 500 Hz — 516,500 kHz USB</option><option value="1000">1 000 Hz — WebSDR 517,000 kHz USB</option><option value="1700">1 700 Hz</option></select>
+      <label class="checkbox"><input id="tuningShow" type="checkbox" checked> Aide à l’accord en bas de l’écran (spectre, repères des deux tonalités, écart mesuré)</label>
+      <p class="tip">NAVTEX : 100 bauds ; séparation FSK 170 Hz. En mode automatique, le décodeur recherche les deux tonalités audio et les corrections d'inversion et de synchronisation.</p>
+      <p class="tip">Le décodage en direct est expérimental. Un indicateur « Synchro » permet de voir si une trame valide est trouvée, même lorsqu'aucun message complet n'est encore reçu.</p>
+   </div></details>
+   <details class="settings"><summary>Diagnostic <span class="expand">▾</span></summary><div class="settings-content">
+      <p class="tip">À exporter juste après une réception qui pose problème, avant de recharger la page. Le journal décrit le démarrage, le niveau du micro, la continuité de l'audio et la synchro ; l'audio contient les 2 dernières minutes telles que le décodeur les a reçues. Rien n'est envoyé automatiquement.</p>
+      <div class="settings-buttons"><button id="diagExport" class="btn-alt" type="button">Exporter le diagnostic (TXT)</button><button id="wavExport" class="btn-alt" type="button">Exporter l’audio reçu (WAV, 2 min)</button></div>
+      <p id="diagStatus" class="tip" aria-live="polite"></p>
+   </div></details>
+   <div class="settings-credits">HFtools · NAVTEX · laboratoire indépendant v0.1</div>
+   </div>
+ </div></dialog>
+</main>
+<!-- Chargement classique : commandes disponibles même si OVH ne reconnaît pas .mjs. -->
+<script src="./navtex-tuning.js?v=navtex-v02h" defer></script>
+<script src="./navtex-app.js?v=navtex-v02h" defer></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.__NAVTEX_UI_READY__) {
+    var msg=document.getElementById('message');
+    if (msg) msg.textContent='NAVTEX : fichier JavaScript de commande non chargé. Vérifier navtex-app.js sur le serveur.';
+  }
+});
+</script>
+<script src="hftools-menu.js?v=1" defer></script>
+
+<script>
+/* LAB ISOLÉ — navigation HFtools vers la fenêtre SDR, sans quitter le récepteur. */
+document.addEventListener('click',function(e){
+ const a=e.target.closest('a[href]');if(!a)return;
+ const u=new URL(a.href,location.href);
+ if(u.pathname==='/HFtools/'||u.pathname==='/HFtools/index.html'||/\/hftools-lab-v04\/(?:index.html)?$/.test(u.pathname)){
+   e.preventDefault();e.stopImmediatePropagation();
+   parent.postMessage({type:'F5PGP_HFTOOLS_HOME_V1'},location.origin);
+ }
+},true);
+</script>
+</body>
+</html>

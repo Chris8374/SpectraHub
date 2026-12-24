@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr" data-mode="sstv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102a37"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HFtools SSTV">
+<title>HFtools — SSTV (laboratoire V0.1)</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="settings-mobile-v05f.css"><link rel="stylesheet" href="sstv-theme.css?v=1">
+<style>#resumeAudio[hidden]{display:none!important}#resumeAudio:not([hidden]){position:fixed;bottom:15px;left:12px;right:12px;width:calc(100vw - 24px);z-index:60;background:#ffedb0;color:#102a37;box-shadow:0 3px 12px #1236;min-height:44px}</style>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">◉</span><div><strong>HF<span>tools</span></strong><small>Décodeurs HF · SSTV laboratoire V0.1</small></div></div>
+<div class="topbar-actions"><button id="modeToggle" class="mode-toggle" type="button" aria-label="Choisir le mode radio" aria-haspopup="dialog" aria-controls="modeDialog"><span>SSTV</span><span aria-hidden="true">⌄</span></button>
+<button id="fullscreenToggle" class="fullscreen-toggle" type="button" aria-label="Passer en plein écran" title="Plein écran"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4M21 16v4a1 1 0 0 1-1 1h-4"/></svg></button></div></header>
+<main class="app">
+  <section class="primary-controls" aria-label="Commandes de réception">
+    <button id="btnMic" class="btn-play" type="button">▶ Recevoir</button><button id="sdrStart" class="btn-play" type="button" hidden>▶ Décoder le SDR</button>
+    <button id="btnStop" class="btn-stop" type="button" disabled>■ Arrêter</button>
+    <button id="btnPng" class="btn-save" type="button" disabled>↓ PNG</button>
+    <button id="settingsToggle" class="btn-settings" type="button" aria-label="Ouvrir les réglages" title="Réglages" aria-haspopup="dialog" aria-controls="settingsDialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M 9.50 4.19 L 10.61 3.92 L 10.41 2.13 L 13.59 2.13 L 13.39 3.92 L 14.50 4.19 L 15.75 4.71 L 16.73 5.30 L 17.85 3.89 L 20.11 6.15 L 18.70 7.27 L 19.29 8.25 L 19.81 9.50 L 20.08 10.61 L 21.87 10.41 L 21.87 13.59 L 20.08 13.39 L 19.81 14.50 L 19.29 15.75 L 18.70 16.73 L 20.11 17.85 L 17.85 20.11 L 16.73 18.70 L 15.75 19.29 L 14.50 19.81 L 13.39 20.08 L 13.59 21.87 L 10.41 21.87 L 10.61 20.08 L 9.50 19.81 L 8.25 19.29 L 7.27 18.70 L 6.15 20.11 L 3.89 17.85 L 5.30 16.73 L 4.71 15.75 L 4.19 14.50 L 3.92 13.39 L 2.13 13.59 L 2.13 10.41 L 3.92 10.61 L 4.19 9.50 L 4.71 8.25 L 5.30 7.27 L 3.89 6.15 L 6.15 3.89 L 7.27 5.30 L 8.25 4.71 Z"/><circle cx="12" cy="12" r="3.25"/></svg></button>
+    <span class="state" id="state">Prêt</span>
+    <button id="resumeAudio" class="btn-alt" type="button" hidden>Activer audio</button>
+  </section>
+  <section class="fax-panel" aria-labelledby="sstv-title">
+    <div class="fax-heading"><h1 id="sstv-title">Image reçue · SSTV</h1><span id="meta">En attente de réception</span></div>
+    <div class="canvas-scroll" id="canvasScroll"><div class="fax-paper sstv-paper">
+      <div class="empty" id="empty"><span class="empty-symbol" aria-hidden="true">◉</span><strong>Prêt à recevoir</strong><span>Mettre le téléphone près du haut-parleur du récepteur, ou le connecter par câble ou en Bluetooth, puis cliquer sur « Recevoir ».</span></div>
+      <canvas id="image" width="320" height="256" aria-label="Image SSTV reçue"></canvas>
+    </div></div>
+    <div class="fax-foot"><div class="meter-wrap"><span>Réception</span><div class="meter"><div id="meterFill" class="meter-fill"></div></div><strong id="level">—</strong></div>
+      <div class="stat"><span>Mode</span><strong id="modeStat">VIS —</strong></div>
+      <div class="stat"><span>Lignes</span><strong id="lines">0</strong></div>
+      <div class="stat"><span>Synchro</span><strong id="syncState">Recherche</strong></div>
+    </div>
+  </section>
+  <div class="status" role="status" aria-live="polite"><span id="dot" class="dot"></span><span id="status">Prêt. La réception peut commencer.</span><span id="wake" class="wake-indicator" hidden></span></div>
+  <dialog id="modeDialog" class="mode-dialog" aria-labelledby="modeTitle"><div class="mode-head"><h2 id="modeTitle">Modes radio</h2><button id="modeClose" class="btn-close" type="button" aria-label="Fermer le choix de mode">✕</button></div><div class="mode-list" id="modeList"></div><p class="mode-note">WEFAX et SSTV sont disponibles ; FT8 et CW sont prévus ultérieurement.</p></dialog>
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsDialogTitle">
+    <div class="settings-dialog-shell"><div class="settings-dialog-header"><h2 id="settingsDialogTitle">Réglages SSTV</h2><button id="settingsClose" type="button" class="btn-close" aria-label="Fermer les réglages">✕</button></div>
+    <section class="settings-area" aria-label="Options SSTV">
+      <details class="settings" id="audioSettings"><summary>Source audio et fichier <span class="expand">▾</span></summary><div class="settings-content">
+        <p class="tip">Sur Android, ouvrir en HTTPS et autoriser le microphone.</p>
+        <label for="file">Décoder un fichier WAV</label><input id="file" type="file" accept=".wav,audio/wav,audio/x-wav">
+        <button id="btnDecode" class="btn-alt" type="button">Décoder le fichier</button>
+        <label for="inputDevice">Microphone ou entrée son</label><select id="inputDevice"><option value="">Périphérique par défaut</option></select>
+        <button id="refreshDevices" class="btn-alt" type="button">Autoriser / rechercher les entrées</button>
+        <p id="deviceFeedback" class="tip" role="status" aria-live="polite">Appuyer sur ce bouton pour demander l’accès au microphone et afficher les entrées disponibles.</p>
+        <div class="sstv-progress"><span>Avancement fichier</span><progress id="progress" max="100" value="0"></progress></div>
+      </div></details>
+      <details class="settings"><summary>Réglages SSTV <span class="expand">▾</span></summary><div class="settings-content">
+        <label for="mode">Mode reçu</label><select id="mode"><option value="auto">Automatique (VIS)</option></select>
+        <label for="begin">Début de l'image (secondes, mode manuel)</label><input id="begin" type="number" value="0" min="0" step="0.001">
+        <label for="offset">Décalage tonalité (Hz)</label><input id="offset" type="number" value="0" step="1" min="-250" max="250">
+      </div></details>
+      <details class="settings"><summary>Corriger l'image <span class="expand">▾</span></summary><div class="settings-content">
+        <label for="shift">Recalage temporel (ms)</label><input id="shift" type="number" value="0" step="0.25" min="-500" max="500">
+        <label for="ppm">Correction d'horloge (ppm)</label><input id="ppm" type="number" value="0" step="1" min="-1500" max="1500">
+        <label class="checkbox"><input id="echoEq" type="checkbox"> Égaliseur d’échos (expérimental, repris du WEFAX) : atténue les contours doublés d’une réception par haut-parleur. À régler avant « Recevoir » ou « Décoder ».</label>
+        <p class="tip">Ces réglages agissent sur un nouveau décodage. La SSTV utilise des lignes et des couleurs différentes du WEFAX.</p>
+      </div></details>
+      <details class="settings"><summary>Aide et compatibilité <span class="expand">▾</span></summary><div class="settings-content">
+        <p>Le moteur SSTV est encore expérimental. Commencer l'écoute avant le leader et le code VIS. Le décodage d'une émission déjà commencée reste à améliorer.</p>
+        <p>Modes pris en charge : Robot 36, Martin M1, Martin M2, Scottie S1, Scottie S2, Scottie DX, Wraase SC2-120, Wraase SC2-180, PD50, PD90.</p>
+        <p>Les tonalités SSTV codent les couleurs entre 1 500 et 2 300 Hz ; les impulsions de synchronisation utilisent généralement 1 200 Hz.</p>
+        <p>Le PCM du micro est traité localement dans le navigateur. Le site ne transmet pas le contenu audio au serveur.</p>
+        <div class="infobox" id="info">En attente du signal.</div>
+      </div></details>
+      <details class="settings"><summary>Diagnostic <span class="expand">▾</span></summary><div class="settings-content">
+        <p class="tip">Après un essai qui ne donne pas d’image, exporter le diagnostic et l’audio reçu, puis les transmettre pour analyse.</p>
+        <button id="diagExport" class="btn-alt" type="button">Exporter le diagnostic (TXT)</button>
+        <button id="wavExport" class="btn-alt" type="button">Exporter l’audio reçu (WAV, 2 min)</button>
+        <p id="diagStatus" class="tip" role="status" aria-live="polite"></p>
+      </div></details>
+      <footer class="settings-credits">HFtools - F5PGP</footer>
+    </section></div>
+  </dialog>
+</main>
+<script type="module" src="sstv-app.js?v=sstv-v02c"></script>
+<script type="module" src="app-shell.js?v=1"></script>
+<script type="module" src="sstv-ui.js?v=1"></script>
+<script src="hftools-menu.js?v=1" defer></script>
+
+<script>
+/* LAB ISOLÉ — navigation HFtools vers la fenêtre SDR, sans quitter le récepteur. */
+document.addEventListener('click',function(e){
+ const a=e.target.closest('a[href]');if(!a)return;
+ const u=new URL(a.href,location.href);
+ if(u.pathname==='/HFtools/'||u.pathname==='/HFtools/index.html'||/\/hftools-lab-v04\/(?:index.html)?$/.test(u.pathname)){
+   e.preventDefault();e.stopImmediatePropagation();
+   parent.postMessage({type:'F5PGP_HFTOOLS_HOME_V1'},location.origin);
+ }
+},true);
+</script>
+</body></html>

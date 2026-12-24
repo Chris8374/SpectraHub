@@ -1,0 +1,43 @@
+/* Uniquement la partie FT8. Bandeau, commandes et menus utilisent les CSS WEFAX V0.6e originaux. */
+.ft8-content{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:9px;background:var(--paper,#fff)}
+.ft8-slot{height:6px;border-radius:6px;background:#dce5e9;overflow:hidden;flex:none}
+.ft8-slot>div{height:100%;width:0;background:#18a078;transition:width .25s linear}
+.ft8-waterfall{border-radius:8px;overflow:hidden;border:1px solid #344e58;background:#102a37;flex:none}
+.ft8-waterfall canvas{display:block;width:100%;height:142px}
+.ft8-axis{display:flex;justify-content:space-between;font:11px system-ui,sans-serif;color:#b3d0db;padding:2px 8px 5px}
+.ft8-grid-wrap{flex:1;min-height:100px;overflow:auto;background:#fff;border:1px solid #dbe5e8;border-radius:8px}
+.ft8-grid{border-collapse:collapse;width:100%;font-size:13px}
+.ft8-grid thead{position:sticky;top:0;z-index:1;background:#eaf1f4}
+.ft8-grid th,.ft8-grid td{padding:9px 8px;border-bottom:1px solid #e0e8eb;text-align:left;white-space:nowrap;vertical-align:top}
+.ft8-grid th:last-child,.ft8-grid td:last-child{white-space:normal;overflow-wrap:anywhere;width:100%;font-weight:600}
+.ft8-grid td.ft8-empty{text-align:center;color:#6a7e87;font-weight:400;padding:28px 8px}
+.ft8-grid tbody tr:nth-child(even){background:#f8fafb}
+.ft8-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ft8-fields input{min-width:0;width:100%}
+.fax-panel{min-height:0;display:flex;flex-direction:column;flex:1}
+.fax-foot{flex:none}
+#engineNote{overflow-wrap:anywhere}
+@media (max-width:640px){
+ .ft8-content{padding:6px;gap:5px}
+ .ft8-waterfall canvas{height:100px}
+ .ft8-grid{font-size:12px}
+ .ft8-grid th,.ft8-grid td{padding:8px 5px}
+ .ft8-grid th:nth-child(3),.ft8-grid td:nth-child(3){display:none}
+ .ft8-grid-wrap{min-height:35dvh}
+}
+
+/* Neutralise uniquement les libellés WEFAX codés en dur pour l’affichage mobile. */
+@media(max-width:700px){
+ .fax-foot .stat:nth-child(3)>span,
+ .fax-foot .stat:nth-child(4)>span{font-size:10px}
+ .fax-foot .stat:nth-child(3)>span::after,
+ .fax-foot .stat:nth-child(4)>span::after{content:none!important}
+}
+
+/* V0.2a : état du test visible dans la fenêtre de réglages. */
+.ft8-test-feedback {
+ margin:8px 0 4px; padding:9px 10px; border:1px solid #cbd8dd;
+ border-radius:6px; background:#f3f6f8; color:#153341;
+ font:13px/1.45 system-ui,sans-serif; overflow-wrap:anywhere; white-space:pre-wrap;
+}
+.ft8-test-feedback.is-error {border-color:#c98d8d; color:#8a2222; background:#fff8f8;}

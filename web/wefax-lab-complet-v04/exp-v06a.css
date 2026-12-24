@@ -1,0 +1,21 @@
+/* HFtools V0.6a/b-exp : styles des options ajoutées (aucune modification des styles V0.5g). */
+.quick-offset { display: flex; align-items: center; gap: .35rem; margin: .35rem 0 .2rem; flex-wrap: nowrap; }
+.quick-offset[hidden] { display: none; }
+.quick-offset input[type=range] { flex: 1 1 auto; min-width: 6rem; }
+.quick-offset .qo-label { font-size: .8rem; opacity: .8; white-space: nowrap; }
+.quick-offset .qo-btn { min-width: 2.2rem; min-height: 2.2rem; padding: 0 .4rem; border-radius: 6px; border: 1px solid rgba(127,127,127,.45);
+  background: transparent; color: inherit; font-size: 1rem; line-height: 1; }
+.quick-offset .qo-out { font-size: .8rem; min-width: 4.2rem; text-align: right; font-variant-numeric: tabular-nums; }
+.exp-options { margin: .4rem 0 .6rem; padding: .5rem .6rem; border-left: 3px solid rgba(127,127,127,.35); }
+.exp-detail { font-variant-numeric: tabular-nums; }
+.diag-summary { white-space: pre-wrap; font-size: .8rem; line-height: 1.35; margin: .5rem 0; padding: .5rem; border-radius: 6px;
+  background: rgba(127,127,127,.12); max-height: 9rem; overflow: auto; }
+/* Écrans étroits : barre de recalage compacte (tout doit tenir sur une ligne). */
+.quick-offset { min-width: 0; }
+.quick-offset .qo-out { flex: 0 0 auto; min-width: 3.4rem; }
+@media (max-width: 520px) {
+  .quick-offset { gap: .2rem; }
+  .quick-offset .qo-label { display: none; }
+  .quick-offset .qo-btn { min-width: 1.9rem; min-height: 2.1rem; padding: 0 .2rem; }
+  .quick-offset input[type=range] { min-width: 3rem; }
+}

@@ -1,0 +1,31 @@
+/* Habillage strictement local à NAVTEX, construit sur la feuille WEFAX V0.7a. */
+.navtex-paper{padding:16px 18px;display:flex;flex-direction:column;gap:15px;overflow:visible}
+.navtex-paper h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#294b5a;margin:0 0 8px}
+.navtex-card{border:1px solid #cbdbe3;border-radius:8px;background:#fff;padding:13px 15px;box-shadow:0 1px 2px #1231}
+.navtex-card header{display:flex;gap:12px;align-items:baseline;justify-content:space-between;border-bottom:1px solid #e4eaee;padding-bottom:9px;margin-bottom:10px}
+.navtex-card strong{font-size:15px;color:#174a58}
+.navtex-card small{font-size:11px;color:#59747f}
+.navtex-card pre,.navtex-current pre{font:500 13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#1b3340;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.navtex-current{border:1px dashed #a8c3ce;background:#f7fafb;border-radius:8px;padding:12px}
+.navtex-current pre{max-height:320px;overflow:auto}
+.navtex-hint{font-size:12px;color:#5b7180;line-height:1.6;margin:0 0 8px}
+.navtex-empty{font-size:14px;color:#617785;text-align:center;padding:35px 12px}
+.navtex-paper .navtex-note{font-size:11px;color:#728795;margin-top:4px}
+.navtex-messages{display:flex;flex-direction:column;gap:11px}
+.fax-paper{min-height:100%;height:auto;overflow:visible}
+.canvas-scroll{background:#e4ebef;scrollbar-gutter:stable}
+#livePreview{min-height:45px}
+.stat .label-keep{font-size:11px}
+.navtex-help{padding:6px 0;font-size:12px;color:#516b7a;line-height:1.5}
+#fileStatus{font-size:12px;white-space:pre-wrap;line-height:1.5;color:#346277;padding:8px 0}
+@media(max-width:700px){
+ .navtex-paper{padding:10px 8px;gap:8px}
+ .navtex-card{padding:9px}
+ .navtex-card pre,.navtex-current pre{font-size:12px}
+ .fax-foot .stat:nth-child(3)>span,.fax-foot .stat:nth-child(4)>span{font-size:10px!important}
+ .fax-foot .stat:nth-child(3)>span::after,.fax-foot .stat:nth-child(4)>span::after{display:none!important;content:none!important}
+}
+@media(orientation:landscape) and (max-height:650px){
+ .fax-paper{overflow:visible}
+ .navtex-paper{padding:5px 8px}
+}

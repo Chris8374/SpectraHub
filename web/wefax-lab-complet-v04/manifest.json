@@ -1,0 +1,26 @@
+{
+  "id": "./index.html",
+  "name": "HFtools WEFAX",
+  "short_name": "WEFAX",
+  "description": "HFtools WEFAX V0.7a — décodeur de fax météo HF (suite HFtools)",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#102a37",
+  "theme_color": "#102a37",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

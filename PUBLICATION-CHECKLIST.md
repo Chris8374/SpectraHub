@@ -12,7 +12,9 @@
 - [ ] Verify remaining Emscripten and Go license notices; preserve them alongside artifacts.
 - [x] Inventory supplied catalogue, frequencies, manifest/service worker and two icons.
 - [ ] Review catalogue/frequency data redistribution rights before committing the data.
-- [ ] Obtain both missing PWA icons and the HFtools/WEFAX modules and sources.
+- [x] Recover both historical PWA PNGs (identical to supplied deployed icon-192/512 PNGs).
+- [x] Inventory HFtools/WEFAX deployed modules; recover FT8 source ZIP from matching historical archives.
+- [ ] Verify remaining HFtools provenance, actual public FT8 source availability, exact deployed PWA PNGs, and full build/reception.
 - [ ] Check third-party provenance and any license compatibility questions.
 - [ ] Decide overall program license with the author; do not assume the absence
       of a root LICENSE removes third-party or copyleft obligations.
@@ -22,7 +24,7 @@
 - [ ] Publish repository and tag a validated release; set homepage to spectrahub.fr.
 - [ ] Update the website's license page with the actual repository URL.
 
-See [DEPLOYED-AUDIT-V091.md](DEPLOYED-AUDIT-V091.md) for precise evidence and limitations.
+See [DEPLOYED-AUDIT-V091.md](DEPLOYED-AUDIT-V091.md) and [HFTOOLS-AUDIT-V091.md](HFTOOLS-AUDIT-V091.md) for precise evidence and limitations.
 
 Keep private LAB tools, diagnostics, recordings, reports, historical archives
 and credentials out of this seed repository. If any LAB artifact is itself

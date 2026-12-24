@@ -1,0 +1,80 @@
+/* HFtools V0.5f : CORRECTIF mobile — un seul défilement, celui du dialogue.
+   La feuille a un nom nouveau pour contourner les anciennes PWA qui
+   desservaient style.css depuis leur cache historique. Moteur WEFAX intact. */
+.settings-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(900px, calc(100vw - 24px));
+  max-width: calc(100vw - 12px);
+  height: min(90dvh, 900px);
+  max-height: min(90dvh, 900px);
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+.settings-dialog-shell {
+  display: block !important;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  block-size: auto !important;
+  max-block-size: none !important;
+  overflow: visible !important;
+}
+.settings-dialog-header {
+  position: sticky !important;
+  top: 0;
+  z-index: 4;
+  background: #fff;
+}
+.settings-dialog .settings-area {
+  display: block !important;
+  width: 100%;
+  height: auto !important;
+  block-size: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  -webkit-overflow-scrolling: auto;
+  touch-action: auto;
+  padding: 12px 12px 40px !important;
+}
+.settings-dialog .settings {display: block !important; margin: 0 0 10px; max-width: 100%;}
+.settings-dialog .settings-content {overflow: visible !important;}
+.settings-dialog .settings-content select {min-width:0;max-width:100%;}
+@media (max-width: 700px), (max-height: 650px) {
+  .settings-dialog {
+    inset: 0;
+    margin: 0;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border: 0;
+    border-radius: 0;
+  }
+  .settings-dialog-header {
+    padding: calc(9px + env(safe-area-inset-top,0px)) 12px 9px 16px;
+  }
+  .settings-dialog .settings-area {
+    padding: 10px 10px calc(36px + env(safe-area-inset-bottom,0px)) !important;
+  }
+}
+
+/* v0.5f : signature dans la zone défilable des réglages. */
+.settings-dialog .settings-credits {
+  display:block;
+  margin:16px 0 0;
+  padding:15px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+  color:#526b78;
+  font-size:12px;
+  font-weight:650;
+  text-align:center;
+  letter-spacing:.025em;
+  border-top:1px solid #ccd8df;
+}

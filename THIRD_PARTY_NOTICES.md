@@ -10,7 +10,8 @@
 | OpenWebRX / OpenWebRX+ | https://github.com/jketterl/openwebrx and https://github.com/luarvique/openwebrx | AGPL upstream; verify any actual code reuse and applicable terms |
 | KiwiSDR | John Seamons and contributors | Verify provenance of client implementation |
 | PhantomSDR+ / UberSDR | respective receiver projects | Verify client and decoder implementation provenance |
-| HFtools | F5PGP and contributors | Inventory decoder versions and third-party notices |
+| HFtools | F5PGP and contributors | Supplied HFtools/WEFAX code inventoried; remaining third-party provenance review open |
+| ft8ts | e04/ft8ts 0.0.18, GPL-3.0, https://github.com/e04/ft8ts | Original source ZIP recovered from two historical archives with identical deployed JS and license; build reproduction pending |
 | FLAC/CBOR, PWA, frequency catalogue | mixed/undetermined | Complete source, provenance and licensing inventory |
 
 Remote receiver software is not automatically part of the console's

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102a37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HFtools exp">
+<link rel="stylesheet" href="tuning-v06e.css?v=07a3">
+
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="description" content="Décodage WEFAX depuis le microphone du téléphone ou une entrée audio, sans transfert de l'audio au serveur.">
+<title>HFtools — WEFAX (V0.7a)</title>
+<link rel="stylesheet" href="style.css?v=05f-identite1">
+<link rel="stylesheet" href="settings-mobile-v05f.css">
+<link rel="stylesheet" href="exp-v06a.css?v=06b2">
+<style>body[data-f5pgp-sdr-lab="1"] #start{display:none!important}
+body[data-f5pgp-sdr-lab="1"] #sdrStart[hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" id="homeLink" href="../" title="Accueil HFtools" aria-label="Accueil HFtools" style="color:inherit;text-decoration:none"><span class="brand-mark" aria-hidden="true">◉</span><div><strong>HF<span>tools</span></strong><small>WEFAX · v0.7a</small></div></a>
+  <div class="topbar-actions">
+    <button id="modeToggle" class="mode-toggle" type="button" aria-label="Choisir le mode radio" aria-haspopup="dialog" aria-controls="modeDialog"><span>WEFAX</span><span aria-hidden="true">⌄</span></button>
+    <button id="fullscreenToggle" class="fullscreen-toggle" type="button" aria-label="Passer en plein écran" title="Plein écran"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4M21 16v4a1 1 0 0 1-1 1h-4"/></svg></button>
+  </div>
+</header>
+<main class="app" id="appRoot">
+  <section class="primary-controls" aria-label="Commandes de réception">
+    <button id="start" class="btn-play" type="button">▶ Recevoir</button>
+    <button id="sdrStart" class="btn-play" type="button" hidden>▶ Décoder le SDR</button>
+    <button id="stop" class="btn-stop" type="button" disabled>■ Arrêter</button>
+    <button id="save" class="btn-save" type="button" disabled>↓ PNG</button>
+    <button id="settingsToggle" class="btn-settings" type="button" aria-label="Ouvrir les réglages" aria-haspopup="dialog" aria-controls="settingsDialog" title="Réglages"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.86 1.86-.06-.06A1.7 1.7 0 0 0 16 18.4a1.7 1.7 0 0 0-1.1 1.57V21H9.1v-1.03A1.7 1.7 0 0 0 8 18.4a1.7 1.7 0 0 0-1.88.34l-.06.06-1.86-1.86.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.57-1.1H2V10.1h1.03A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88L4.2 7.06 6.06 5.2l.06.06A1.7 1.7 0 0 0 8 5.6a1.7 1.7 0 0 0 1.1-1.57V3h5.8v1.03A1.7 1.7 0 0 0 16 5.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.86 1.86-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.57 1.1H22v3.8h-1.03A1.7 1.7 0 0 0 19.4 15Z"/></svg></button>
+    <span id="state" class="state" role="status">Prêt</span>
+    <button id="resumeAudio" class="btn-alt" type="button" hidden>Activer audio</button>
+  </section>
+  <section class="fax-panel" aria-labelledby="fax-title">
+    <div class="fax-heading"><h1 id="fax-title">Carte météo · WEFAX</h1><span id="imageMeta">En attente de réception</span></div>
+    <div class="canvas-scroll" id="canvasScroll">
+      <div class="fax-paper" id="faxPaper">
+        <div class="empty" id="empty"><span class="empty-symbol" aria-hidden="true">≋</span><strong>Prêt à recevoir</strong><span>Mettre le téléphone près du haut-parleur du récepteur, ou le connecter par câble ou en Bluetooth, puis cliquer sur « Recevoir ».</span></div>
+        <canvas id="image" width="1810" height="1" aria-label="Carte météo WEFAX reçue"></canvas>
+      </div>
+    </div>
+    <div class="quick-offset" id="quickOffset" role="group" aria-label="Recalage horizontal de la carte" hidden>
+      <span class="qo-label">Recalage</span>
+      <button id="qoMinus10" class="qo-btn" type="button" aria-label="Décaler de 10 pixels vers la gauche">«</button>
+      <button id="qoMinus1" class="qo-btn" type="button" aria-label="Décaler d’un pixel vers la gauche">‹</button>
+      <input id="qoRange" type="range" min="-905" max="905" step="1" value="0" aria-label="Recalage horizontal (pixels)">
+      <button id="qoPlus1" class="qo-btn" type="button" aria-label="Décaler d’un pixel vers la droite">›</button>
+      <button id="qoPlus10" class="qo-btn" type="button" aria-label="Décaler de 10 pixels vers la droite">»</button>
+      <output id="qoOut" class="qo-out">0 px</output>
+      <button id="qoReset" class="qo-btn" type="button" aria-label="Remettre le recalage à zéro" title="Remettre à zéro">⟲</button>
+    </div>
+    <div class="fax-foot">
+      <div class="meter-wrap"><span>Micro</span><div class="meter" role="presentation"><div id="meterFill" class="meter-fill"></div></div><strong id="level">—</strong></div>
+      <div class="stat"><span>Fréquence</span><strong id="tone">—</strong></div>
+      <div class="stat"><span>Lignes</span><strong id="lines">0</strong></div>
+      <div class="stat"><span>Synchro</span><strong id="syncState">Recherche</strong></div>
+      <div class="stat"><span>Horloge</span><strong id="clockState">0 ppm</strong></div>
+    </div>
+    <div class="tuning" id="tuningWrap" hidden><canvas id="tuningCanvas" aria-hidden="true"></canvas><output id="tuningOut" class="tuning-out" data-state="none" aria-live="off">Accord : —</output></div>
+    <div class="last-line" id="lastLineWrap" hidden><span>Dernière ligne reçue</span><canvas id="lastLine" width="1810" height="12" aria-label="Aperçu agrandi de la dernière ligne"></canvas></div>
+  </section>
+  <div class="status" role="status" aria-live="polite"><span id="dot" class="dot"></span><span id="message">Prêt. La réception peut commencer.</span><span id="wakeIndicator" class="wake-indicator" hidden aria-label="Maintien de l’écran inactif"></span></div>
+  <dialog id="modeDialog" class="mode-dialog" aria-labelledby="modeTitle">
+    <div class="mode-head"><h2 id="modeTitle">Modes radio</h2><button id="modeClose" class="btn-close" aria-label="Fermer le choix de mode" type="button">✕</button></div>
+    <div class="mode-list" id="modeList"></div>
+    <p class="mode-note">Chaque mode est une application HFtools indépendante. SSTV s’ouvre dans sa propre page ; FT8 et CW sont à venir. Le logo « HFtools » ramène à l’accueil.</p>
+  </dialog>
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsDialogTitle">
+    <div class="settings-dialog-shell">
+      <div class="settings-dialog-header"><h2 id="settingsDialogTitle">Réglages WEFAX</h2><button id="settingsClose" type="button" class="btn-close" aria-label="Fermer les réglages">✕</button></div>
+      <section class="settings-area" aria-label="Options">
+    <details class="settings" id="audioSettings"><summary>Source audio et fichier <span class="expand">▾</span></summary>
+      <div class="settings-content">
+        <p class="tip">Sur Android, Firefox ou Chrome : ouvrir l'application en HTTPS et autoriser le microphone. Le son est analysé sur ton téléphone.</p>
+        <label for="device">Microphone ou entrée son</label>
+        <select id="device"><option value="">Périphérique par défaut</option></select>
+        <button id="permissions" class="btn-alt" type="button">Autoriser / rechercher les entrées</button>
+        <label for="channel">Canal</label>
+        <select id="channel"><option value="mix">Mixage gauche + droite</option><option value="left">Gauche</option><option value="right">Droite</option></select>
+        <hr>
+        <label for="file">Décoder un enregistrement audio</label>
+        <input id="file" type="file" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a">
+        <button id="decodeFile" class="btn-alt" type="button">Décoder le fichier</button>
+      </div>
+    </details>
+    <details class="settings"><summary>Réglages du WEFAX <span class="expand">▾</span></summary>
+      <div class="settings-content">
+        <div class="fields"><div><label for="ioc">IOC</label><select id="ioc"><option value="576">576</option><option value="288">288</option></select></div>
+        <div><label for="lpm">Lignes / minute</label><select id="lpm"><option value="60">60</option><option value="90">90</option><option value="120" selected>120</option><option value="180">180</option><option value="240">240</option></select></div>
+        <div><label for="center">Tonalité centrale (Hz)</label><input id="center" type="number" value="1900" min="500" max="5000" step="10"></div>
+        <div><label for="shift">Déviation ± (Hz)</label><select id="shift"><option value="400">400 (norme)</option><option value="425" selected>425 (DWD)</option><option value="150">150</option></select></div></div>
+        <label for="sharpness">Netteté du démodulateur</label>
+        <select id="sharpness">
+          <option value="standard">Standard (identique à la V0.5g) : contours ≈ 7 px, bruit faible</option>
+          <option value="intermediaire">Intermédiaire : contours ≈ 5 px, bruit × 1,8</option>
+          <option value="fine" selected>Fine : contours ≈ 3 px, bruit × 2,5</option>
+        </select>
+        <p class="tip">Plus l’image est nette, plus le bruit et les échos de la pièce (téléphone près du haut-parleur) sont visibles. À choisir avant de recevoir. Avec un WAV enregistré dans « Diagnostic », la même réception peut être redécodée avec un autre réglage.</p>
+        <label class="checkbox"><input id="tuningShow" type="checkbox" checked> Aide à l’accord en bas de l’écran (repères noir et blanc, écart mesuré)</label>
+        <label class="checkbox"><input id="echoEq" type="checkbox" checked> Égaliseur d’échos (téléphone près d’un haut-parleur, liaisons HF avec échos)</label>
+        <p class="tip"><strong>Réglages par défaut :</strong> égaliseur d’échos et netteté « Fine » (meilleur résultat mesuré, au micro comme en HF), déviation ±425 Hz (DWD). Pour une autre station, utiliser « Appliquer les réglages » dans la liste des stations. Les réglages sont mémorisés sur ce téléphone.</p>
+        <p class="tip">Compense les échos de la pièce et la courbe du haut-parleur et du micro : moins de détails dédoublés et moins de bruit dans le blanc. Il s’adapte pendant les 20 à 30 premières secondes. Inutile, voire défavorable, avec un câble ou une entrée directe. Le WAV enregistré reste le signal brut, ce qui permet de comparer avec et sans en redécodant le fichier.</p>
+        <label for="clockPpm">Correction horloge manuelle (ppm)</label>
+        <input id="clockPpm" type="number" min="-1500" max="1500" step="1" value="0" inputmode="numeric">
+        <label class="checkbox"><input id="autoClockFile" type="checkbox" checked> Étalonner automatiquement la période des lignes sur les WAV PCM</label>
+        <p class="tip">L’étalonnage recherche pendant au plus 4 minutes de signal une marge ou impulsion répétitive. Si la mesure est incertaine, la correction manuelle est conservée. En réception micro, le calage automatique agit toujours sur l’image, et non sur l’horloge audio.</p>
+        <label class="checkbox"><input id="compatMode" type="checkbox"> Mode audio de compatibilité (Firefox/Android, si les lignes restent à zéro)</label>
+        <p class="tip">Par défaut : IOC 576, 120 LPM, 1 900 ± 400 Hz. Modifier avant de lancer la réception. Le mode compatibilité utilise un traitement audio secondaire si nécessaire.</p>
+      </div>
+    </details>
+    <details class="settings" id="autoSettings"><summary>Mode automatique et galerie <span class="expand">▾</span></summary>
+      <div class="settings-content">
+        <label class="checkbox"><input id="autoMode" type="checkbox"> Mode automatique : après « Recevoir », chaque transmission est détectée (signal de début ou phasage) et chaque carte est enregistrée dans la galerie à sa fin</label>
+        <label for="autoMaxMin">Durée maximale d’une carte</label>
+        <select id="autoMaxMin"><option value="10">10 min</option><option value="15">15 min</option><option value="20" selected>20 min</option></select>
+        <p class="tip">Laisser le téléphone branché, écran allumé et HFtools au premier plan : Android coupe le micro d’une page en arrière-plan. Une réception prise en cours de carte est ignorée jusqu’au prochain début ou phasage. Les cartes restent sur ce téléphone (60 au plus, les plus anciennes sont retirées).</p>
+        <div class="gallery-head"><strong>Galerie</strong> <span id="galleryCount">—</span></div>
+        <div class="gallery-list" id="galleryList"></div>
+        <div class="settings-buttons"><button id="galleryExportAll" class="btn-alt" type="button">Tout exporter (ZIP)</button><button id="galleryClear" class="btn-alt" type="button">Vider la galerie</button></div>
+      </div>
+    </details>
+    <details class="settings" id="stationsSettings"><summary>Stations WEFAX en Europe <span class="expand">▾</span></summary>
+      <div class="settings-content" id="stationList"></div>
+    </details>
+    <details class="settings"><summary>Corriger l'image <span class="expand">▾</span></summary>
+      <div class="settings-content">
+        <label for="viewOrientation">Orientation de la carte à l'écran</label>
+        <select id="viewOrientation">
+          <option value="auto" selected>Automatique : portrait normal / paysage −90°</option>
+          <option value="0">Sans rotation</option>
+          <option value="-90">Tourner à gauche (−90°)</option>
+          <option value="90">Tourner à droite (+90°)</option>
+        </select>
+        <p class="tip">La rotation ne modifie ni le signal reçu ni les pixels du PNG. Certaines stations transmettent une carte déjà à l'endroit : choisir alors « Sans rotation ».</p>
+        <div class="settings-buttons"><button id="zoom" class="btn-alt" type="button">Zoom 1:1</button><button id="clear" class="btn-alt" type="button">Effacer la carte</button></div>
+        <label class="checkbox"><input id="autoSync" type="checkbox" checked> Calage automatique et redressement (si repère fiable)</label>
+        <p class="tip">Le calage automatique recherche une impulsion de phasage de ligne (environ 25 ms) ou une marge sombre stable ; il estime la dérive uniquement en cas de repère confirmé. Ce n’est pas une détection APT de début/fin.</p>
+        <div class="exp-options" role="group" aria-label="Corrections automatiques détaillées (V0.6a-exp)">
+          <label class="checkbox"><input id="autoOffset" type="checkbox" checked> Calage horizontal sur repère confirmé (phasage, ou marge stable pendant 96 s)</label>
+          <label class="checkbox"><input id="autoDrift" type="checkbox" checked> Redresser la dérive d’horloge mesurée, une fois validée</label>
+          <label class="checkbox"><input id="autoRupt" type="checkbox" checked> Compenser les ruptures validées (pertes ou ajouts d’échantillons) et réparer la ligne touchée</label>
+          <p class="tip">V0.6a-exp : la dérive est mesurée en comparant les lignes entre elles ; elle n’est appliquée qu’après validation (incertitude faible et mesures concordantes). Les motifs d’une mire ne sont pas pris pour un repère. Décocher la case principale ci-dessus désactive toutes les corrections automatiques ; les réglages manuels restent actifs. Cocher ou décocher redessine la même réception, sans la refaire.</p>
+          <p class="tip exp-detail" id="syncDetail" aria-live="polite">Aucune mesure pour l’instant.</p>
+        </div>
+        <label for="offset">Décalage horizontal : <output id="offsetOut">0 px</output></label>
+        <input type="range" id="offset" min="-905" max="905" step="1" value="0">
+        <label for="slant">Inclinaison : <output id="slantOut">0,00 px/ligne</output></label>
+        <input type="range" id="slant" min="-3" max="3" step="0.01" value="0">
+        <label class="checkbox"><input type="checkbox" id="invert"> Inverser noir et blanc</label>
+        <button id="resetCorrections" class="btn-alt" type="button">Réinitialiser les corrections</button>
+        <p class="tip">Ces corrections modifient uniquement l'image affichée, pas l'enregistrement audio.</p>
+      </div>
+    </details>
+    <details class="settings" id="diagSettings"><summary>Options d’enregistrement <span class="expand">▾</span></summary>
+      <div class="settings-content">
+        <label class="checkbox"><input id="diagEnabled" type="checkbox" checked> Activer le diagnostic de réception (compteurs, événements, rapport)</label>
+        <label class="checkbox"><input id="diagRecord" type="checkbox"> Enregistrer le signal reçu, tel que remis au décodeur (WAV)</label>
+        <label for="diagMaxRec">Durée maximale d’enregistrement</label>
+        <select id="diagMaxRec"><option value="5">5 min (≈ 29 Mo à 48 kHz)</option><option value="10" selected>10 min (≈ 58 Mo à 48 kHz)</option><option value="15">15 min (≈ 86 Mo à 48 kHz)</option></select>
+        <p class="tip">À choisir avant « Recevoir ». Le diagnostic compte les échantillons reçus, les trous de cadence, les blocs sans signal, les silences insérés et les blocs répétés, et note les mises en arrière-plan. Le décodage et l’image ne changent pas. Le désactiver allège le traitement sur un téléphone lent ; l’enregistrement occupe la mémoire du téléphone.</p>
+        <pre class="diag-summary" id="diagSummary" aria-live="polite">Aucune réception.</pre>
+        <div class="settings-buttons"><button id="diagReport" class="btn-alt" type="button">Exporter le rapport</button><button id="diagWav" class="btn-alt" type="button" disabled>Exporter le WAV reçu</button></div>
+        <p class="tip">Les pertes masquées avant le navigateur (système Android, Bluetooth, lecteur de la source) ne sont pas visibles ici : elles apparaissent seulement comme ruptures dans l’image, que le rapport date et chiffre.</p>
+      </div>
+    </details>
+    <details class="settings"><summary>Aide et compatibilité <span class="expand">▾</span></summary>
+      <div class="settings-content">
+        <p><strong>Utilisation comme une application :</strong> dans le menu du navigateur sur Android, choisir « Installer » ou « Ajouter à l’écran d’accueil » si cette option apparaît. Ouvrir ensuite l’icône HFtools. Selon le navigateur, il peut s’agir d’une application autonome ou d’un raccourci ouvrant un onglet. Le bouton plein écran reste disponible.</p>
+        <p><strong>Anti-veille :</strong> pendant l’écoute du microphone, HFtools demande de maintenir l’écran allumé. Un indicateur « Écran actif » apparaît en bas lorsque le navigateur l’autorise. Si l’indicateur affiche « Veille possible », Android peut interrompre la réception. Un verrouillage manuel ou un passage en arrière-plan peut toujours suspendre le microphone ; les lignes perdues ne sont pas récupérables.</p>
+        <p>Compatible avec les navigateurs modernes disposant de l'API microphone et de Web Audio : Firefox sur Android, Chrome/Chromium, Safari sur iOS et navigateurs de bureau.</p>
+        <p>Une connexion HTTPS est nécessaire, sauf sur localhost. Le navigateur ne peut écouter que le microphone ou l'entrée audio de l'appareil sur lequel la page est ouverte.</p>
+        <p>Si les lignes augmentent mais que l'image reste grise ou brouillée, vérifier la fréquence de réception, le niveau sonore et le mode USB du récepteur. Le décodeur démarre immédiatement, sans attendre les signaux APT.</p>
+        <p>Version expérimentale : étalonnage temporel des WAV PCM et calage visuel en direct lorsque des repères répétitifs sont détectés. Détection APT de début/fin non encore intégrée. Pas de son ni d’image envoyés à OVH.</p>
+        <p><strong>V0.6a-exp :</strong> version d’essai séparée de la V0.5g. Mesure de la dérive et des ruptures (P2), calage sécurisé (P1) et diagnostic de réception (P0). Filtres de démodulation inchangés. Le rapport et le WAV restent sur le téléphone tant qu’ils ne sont pas partagés.</p>
+      </div>
+    </details>
+    <footer class="settings-credits" aria-label="Signature HFtools">HFtools - F5PGP</footer>
+      </section>
+    </div>
+  </dialog>
+</main>
+
+<script type="module" src="app.js?v=07a"></script>
+<script type="module" src="app-shell-lab.js?v=07a"></script>
+<script src="hftools-menu.js?v=1" defer></script>
+</body>
+</html>
