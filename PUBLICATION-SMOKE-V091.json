@@ -1,0 +1,118 @@
+{
+  "pages": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "page_errors": [],
+      "http_errors": [],
+      "station_options": 56,
+      "start_control": true
+    },
+    {
+      "path": "licenses.html",
+      "status": 200,
+      "page_errors": [],
+      "http_errors": []
+    },
+    {
+      "path": "hftools-lab-v04/index.html",
+      "status": 200,
+      "page_errors": [],
+      "http_errors": []
+    },
+    {
+      "path": "hftools-lab-v04/navtex/index.html",
+      "status": 200,
+      "page_errors": [],
+      "http_errors": []
+    },
+    {
+      "path": "hftools-lab-v04/sstv/index.html",
+      "status": 200,
+      "page_errors": [],
+      "http_errors": []
+    },
+    {
+      "path": "hftools-lab-v04/ft8/index.html",
+      "status": 200,
+      "page_errors": [],
+      "http_errors": []
+    },
+    {
+      "path": "wefax-lab-complet-v04/index.html",
+      "status": 200,
+      "page_errors": [],
+      "http_errors": []
+    }
+  ],
+  "wasm": [
+    {
+      "path": "decoders/phantom-zstd.wasm",
+      "status": 200,
+      "compile": true
+    },
+    {
+      "path": "decoders/uber-zstd.wasm",
+      "status": 200,
+      "compile": true
+    },
+    {
+      "path": "nr2-simd-v047/wdsp-simd.wasm",
+      "status": 200,
+      "compile": true
+    },
+    {
+      "path": "nr2-simd-v047/wdsp-scalaire.wasm",
+      "status": 200,
+      "compile": true
+    },
+    {
+      "path": "nr-lab-cw-v01/wdsp-cw-standard.wasm",
+      "status": 200,
+      "compile": true
+    },
+    {
+      "path": "nr-live-v01/wdsp.wasm",
+      "status": 200,
+      "compile": true
+    }
+  ],
+  "license_links": [
+    {
+      "path": "",
+      "status": 200
+    },
+    {
+      "path": "sources/SpectraHub-WDSP-FFTW-Sources-V090.zip",
+      "status": 200
+    },
+    {
+      "path": "sources/EXPECTED-DEPLOYED-SHA256.tsv",
+      "status": 200
+    },
+    {
+      "path": "sources/DEPLOYED-SHA256-V091.tsv",
+      "status": 200
+    },
+    {
+      "path": "sources/SpectraHub-PUBLIC-V091.html",
+      "status": 200
+    },
+    {
+      "path": "sources/SPECTRAHUB-GPL-3.0.txt",
+      "status": 200
+    },
+    {
+      "path": "sources/COPYRIGHT.md",
+      "status": 200
+    },
+    {
+      "path": "hftools-lab-v04/ft8/vendor/ft8ts-source.zip",
+      "status": 200
+    },
+    {
+      "path": "hftools-lab-v04/ft8/vendor/LICENSE-FT8TS.txt",
+      "status": 200
+    }
+  ]
+}

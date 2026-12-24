@@ -37,6 +37,24 @@ sources, remaining third-party provenance, reproducible builds and complete
 installation/reception validation also remain open. See the deployment
 and HFtools audit reports and the publication checklist.
 
+## Local inspection
+
+From the repository root, start a local static server:
+
+```sh
+python3 -m http.server 8000 --directory web
+```
+
+Open http://127.0.0.1:8000/ in a browser. Use locally supplied compatible
+catalogue and frequency files for reception tests; the production data
+are not included. Do not redistribute those files without reviewing their
+rights. This command is for local inspection, not a public deployment.
+
+A local browser smoke test with privately supplied data loaded seven pages
+and compiled all six WASM modules successfully without contacting public
+receivers. This is not a real reception test or a reproducible build.
+See [PUBLICATION-REVIEW-V091.md](PUBLICATION-REVIEW-V091.md).
+
 ## Build the DSP
 
 See [dsp/README.md](dsp/README.md). Historical compiler versions and

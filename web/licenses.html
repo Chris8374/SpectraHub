@@ -18,24 +18,24 @@
 <h2>WDSP &amp; FFTW source code</h2>
 <p>WDSP — Warren Pratt (NR0V) — and FFTW are distributed under the GNU GPL, version 2 or later. This archive contains the recovered C sources, neural model files, modifications, JavaScript workers, compiler recipes and FFTW 3.3.10 sources for the Standard, CW Standard and optimized NR2 engines.</p>
 <a class="download" href="./sources/SpectraHub-WDSP-FFTW-Sources-V090.zip" download>Download DSP source archive (.zip)</a>
-<p class="small"><a href="./sources/EXPECTED-DEPLOYED-SHA256.tsv" download>Reference SHA-256 checksums</a> · <a href="https://github.com/NR0V/wdsp">WDSP upstream</a> · <a href="https://www.fftw.org/">FFTW upstream</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL v2</a></p>
-<p class="note">Source-to-binary comparison with the files currently served by the site is still in progress. The reference checksums identify the archived builds; this page is not a claim that the full dependency audit is complete.</p>
+<p class="small"><a href="./sources/EXPECTED-DEPLOYED-SHA256.tsv" download>Reference SHA-256 checksums</a> · <a href="./sources/DEPLOYED-SHA256-V091.tsv" download>Checked V091 runtime hashes</a> · <a href="https://github.com/NR0V/wdsp">WDSP upstream</a> · <a href="https://www.fftw.org/">FFTW upstream</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL v2</a></p>
+<p class="note">All 12 WDSP runtime files in the deployment copy supplied by the maintainer match the archived reference SHA-256 checksums. No new reproducible build comparison has yet been performed. The wider dependency audit remains in progress.</p>
 </section>
 <section class="panel">
 <h2>SpectraHub console</h2>
 <p>The HTML, CSS and JavaScript of the public console are available as a single readable file. This is the PUBLIC build, not the private development and diagnostics environment.</p>
 <p><a href="./sources/SpectraHub-PUBLIC-V091.html" download>Download the public console source (V091)</a></p>
-<p class="small">The licensing and provenance review of the console's integrated code is ongoing. The download does not alter any existing license or third-party rights.</p>
+<p class="small">The maintainer has selected GPL-3.0-only for the original SpectraHub software to the extent that he has the right to license it. Third-party components retain their applicable licenses and notices. <a href="./sources/SPECTRAHUB-GPL-3.0.txt">GPLv3 license text</a> · <a href="./sources/COPYRIGHT.md">License scope</a>. The provenance review remains in progress.</p>
 </section>
 <section class="panel">
 <h2>Other components &amp; acknowledgements</h2>
 <div class="entry"><h3>Receiver protocols</h3><p class="small"><a href="https://github.com/jketterl/openwebrx">OpenWebRX</a> and <a href="https://github.com/luarvique/openwebrx">OpenWebRX+</a> · <a href="https://kiwisdr.com/">KiwiSDR</a> · <a href="https://github.com/sv1btl/PhantomSDR-Plus">PhantomSDR+</a> · UberSDR. Thanks to their developers and the receiver operators. Upstream project links identify the technologies; they do not establish which individual source files were incorporated.</p></div>
 <div class="entry"><h3>WebAssembly and compression</h3><p class="small">Emscripten (<a href="https://github.com/emscripten-core/emscripten">source and licenses</a>), Go (<a href="https://github.com/golang/go/blob/go1.23.2/LICENSE">BSD license</a>) and Zstandard decoders. The exact decoder source and runtime notice inventory is being consolidated.</p></div>
-<div class="entry"><h3>HFtools</h3><p class="small"><a href="https://suarez.fr/HFtools/">HFtools</a> — F5PGP; integrated digital-mode decoding. Its component-level notices and source inventory are being reviewed separately.</p></div>
+<div class="entry"><h3>HFtools</h3><p class="small"><a href="https://suarez.fr/HFtools/">HFtools</a> — F5PGP; integrated digital-mode decoding. FT8 uses <a href="https://github.com/e04/ft8ts">ft8ts 0.0.18</a>, GPL-3.0. <a href="./hftools-lab-v04/ft8/vendor/ft8ts-source.zip" download>Download the recovered FT8 source archive</a> · <a href="./hftools-lab-v04/ft8/vendor/LICENSE-FT8TS.txt">FT8 license</a>. The wider HFtools source and notice audit is ongoing.</p></div>
 </section>
 <section class="panel">
 <h2>Feedback and contributions</h2>
-<p>Feedback, corrections to attribution, source requests and technical contributions are welcome. A public project repository is being prepared; its link will appear here when available.</p>
+<p>Feedback, corrections to attribution, source requests and technical contributions are welcome. The GitHub repository is being prepared privately and its public link will appear here when available.</p>
 <p class="small">Project: <a href="https://spectrahub.fr/">spectrahub.fr</a> · Christophe Suarez, F5PGP.</p>
 </section>
 </main>

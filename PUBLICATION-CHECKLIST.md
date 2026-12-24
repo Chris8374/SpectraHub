@@ -14,14 +14,16 @@
 - [ ] Review catalogue/frequency data redistribution rights before committing the data.
 - [x] Recover both historical PWA PNGs (identical to supplied deployed icon-192/512 PNGs).
 - [x] Inventory HFtools/WEFAX deployed modules; recover FT8 source ZIP from matching historical archives.
-- [x] Author reports uploading ft8ts-source.zip to the public website.
-- [ ] Verify its actual public download and remaining HFtools provenance, deployed PWA PNGs, and full build/reception.
+- [x] Author confirms public downloads of both WDSP/FFTW and FT8 source ZIPs after access-rule correction.
+- [ ] Independently verify published file contents and remaining HFtools provenance, deployed PWA PNGs, and full build/reception.
 - [ ] Check third-party provenance and any license compatibility questions.
 - [x] Author selects GPL-3.0-only for original SpectraHub software he has the right to license; preserve third-party terms.
 - [ ] Complete compatibility and provenance review, including any AGPL code reuse.
-- [ ] Review public source and history for secrets and private information.
+- [x] Preliminary secret-pattern scan of the composed repository files; no suspicious matches.
+- [ ] Review all files, nested archives and actual Git history for secrets and private information.
 - [ ] Verify build instructions by rebuilding and compare outputs where possible.
-- [ ] Test standalone install locally before opening the repository.
+- [x] Local browser smoke test with privately supplied data: seven pages load, six WASM binaries compile, nine local license links respond.
+- [ ] Test a standalone installation and real reception; public catalogue/frequency data not included.
 - [ ] Publish repository and tag a validated release; set homepage to spectrahub.fr.
 - [ ] Update the website's license page with the actual repository URL.
 
@@ -34,3 +36,5 @@ distributed, assess its separate corresponding-source obligations.
 This snapshot does not constitute a legal clearance or a complete
 corresponding-source attestation. Do not delay resolving existing public
 distribution obligations while the repository is being prepared.
+
+See [PUBLICATION-REVIEW-V091.md](PUBLICATION-REVIEW-V091.md) for the final preparation check.
