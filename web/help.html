@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpectraHub · Listening guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081525;color:#c3d4e4;font:16px/1.6 system-ui,sans-serif}main{max-width:880px;margin:auto;padding:28px 5% 60px}header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{font-weight:750;color:white;font-size:21px}small,footer{color:#93acbf;font-size:13px}a{color:#5ce2d2;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:8px}nav a,header a{font-size:14px;text-decoration:none;padding:7px 13px;border:1px solid #335068;border-radius:7px}nav a:first-child,nav a:hover,header a:hover{background:#54decc;color:#062332}h1,h2,h3{line-height:1.2;color:#fff}h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.04em;margin:40px 0 12px}h2{font-size:24px;margin:0 0 18px}h3{font-size:17px;margin:23px 0 6px}p{margin:6px 0 16px}section,footer{margin-top:32px;border-top:1px solid #284059;padding-top:24px}section:target h2,header span{color:#5ce2d2}strong{color:#edf6ff}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px;border-bottom:1px solid #213b51;vertical-align:top}th{width:35%;color:white}tr:nth-child(odd){background:#102539}summary{cursor:pointer;color:#ecf6ff;font-weight:650;padding:9px 0}aside{padding:14px 18px;background:#10293b;border-left:3px solid #54decc}li{margin-bottom:8px}
+</style>
+<main id="top">
+<header><div>Spectra<span>Hub</span> <small> / F5PGP</small></div><a href="./SpectraHub-Quick-Guide.pdf" target="_blank" rel="noopener">Quick guide ↗ PDF</a></header>
+<h1>Listening guide</h1>
+<p>Keep your receiver playing in the original tab. Close this tab to return to the console.</p>
+<nav><a href="#shortcuts">Shortcuts</a><a href="#start">First steps</a><a href="#afc">AFC &amp; stations</a><a href="#audio">Audio</a><a href="#rec">Recording</a><a href="#help">Troubleshooting</a></nav>
+<section id="start"><h2>First steps</h2>
+<ol><li>Choose a receiver and start audio when prompted. Select <strong>SDR</strong> to see the spectrum and waterfall.</li>
+<li>Choose a band or receiver profile. On desktop, OpenWebRX+ shows available profiles above the spectrum. UberSDR, PhantomSDR+ and KiwiSDR offer HAM and BC shortcuts. On phones in SDR mode, use the profile selector for HAM, BROADCAST or Full span on those three receivers. OpenWebRX+ keeps its native profiles.</li>
+<li>Click a signal on the waterfall. For amateur voice, try <strong>LSB on 40 m</strong> or <strong>USB on 20 m</strong>. For a broadcast station, start with AM.</li></ol><p><strong>Other server</strong> lets you try a receiver outside the directory. Select OpenWebRX+, KiwiSDR, PhantomSDR+ or UberSDR and paste its secure address. For UberSDR, use the home page or /v2/ link. For the other protocols use the receiver base address without a query or fragment. Follow the operator’s access rules. Changing receivers ends the current session and recording.</p>
+<aside>To tune directly to 7,150 kHz, right-click the large frequency display, type <strong>7.150</strong> in MHz and press Enter. The receiver must cover that frequency.</aside></section>
+<section id="shortcuts"><h2>Shortcuts</h2><p>On a Mac, use Option for Alt and Return for Enter.</p>
+<h3>Keyboard</h3><table>
+<tr><th>← / →</th><td>Tune down or up by one step.</td></tr>
+<tr><th>↑ / ↓</th><td>Increase or decrease the step without changing the frequency.</td></tr>
+<tr><th>Alt + Enter</th><td>Open direct entry when the large frequency display has keyboard focus.</td></tr>
+<tr><th>Enter</th><td>Confirm the frequency in MHz.</td></tr>
+<tr><th>M</th><td>Mute or restore desktop playback. Recording continues.</td></tr>
+<tr><th>Esc</th><td>Close the current menu, dialog or settings panel.</td></tr></table>
+<h3>Large frequency display</h3><table>
+<tr><th>Click</th><td>Cycle through steps. The new step can round the frequency.</td></tr>
+<tr><th>Double-click</th><td>Round to the nearest selected step, capped at 1 kHz. At a 100 Hz step, 7.15034 MHz becomes 7.15030 MHz.</td></tr>
+<tr><th>Right-click or hold</th><td>Enter a frequency directly.</td></tr>
+<tr><th>Scroll over a digit</th><td>Tune by that digit’s place value.</td></tr></table>
+<h3>Spectrum and waterfall</h3><table>
+<tr><th>Scroll</th><td>Tune by the selected step.</td></tr>
+<tr><th>Shift + scroll</th><td>Zoom around the pointer.</td></tr>
+<tr><th>Click the waterfall</th><td>Tune to a signal.</td></tr>
+<tr><th>Drag the spectrum</th><td>Adjust the frequency without the initial AFC rounding.</td></tr>
+<tr><th>Right-click AFC</th><td>Undo the last adjustment while it is still available.</td></tr></table></section>
+<section id="afc"><h2>AFC and station navigation</h2>
+<aside><strong>After clicking AFC, wait a few seconds for stations to appear.</strong> On desktop, keep the spectrum running in USB or LSB on any of the four supported protocols. SpectraHub needs several spectrum readings to identify active signals. Each arrow lights up when a station is detected in that direction. Use the arrow to tune to it.</aside>
+<p>Desktop station detection runs even with AFC off. Enable AFC for fine tuning. On KiwiSDR and PhantomSDR+, enabling AFC or selecting an SSB band with AFC on can zoom in to improve resolution. You can zoom back out manually. On phones in SDR mode, start audio and enable AFC in USB or LSB. Wait a few seconds. The arrows around AFC select the previous or next signal when available. Tap AFC again to restore the zoom buttons. The zoom factor and Full span stay visible. KiwiSDR and PhantomSDR+ can also zoom in automatically on phones.</p>
+<p><strong>Possible stations</strong> are lower-confidence suggestions on OpenWebRX+ profiles with more than 125 and up to 500 Hz per spectrum bin. Some signals may be interference or may have stopped transmitting. Zooming on OpenWebRX+ only enlarges the display. If detection is unavailable, try another profile or tune by hand.</p><p>In USB or LSB, enable <strong>AFC</strong> beside the VFO buttons, or next to SQL on mobile in SDR mode. Click or tap a voice signal on the spectrum or waterfall while someone is speaking.</p>
+<p>The receiver starts on a nearby whole kHz. SpectraHub listens briefly and can fine-tune by up to 600 Hz either way. A check mark means the estimate was accepted. If speech stops or voices overlap, the initial frequency may remain. AFC leaves the frequency alone during the conversation.</p>
+<p>On desktop, use <strong>◀ / ▶</strong> near the VFO to move between recent SSB signals. With AFC enabled, the same arrows flank the centre frequency above the waterfall. <strong>↶</strong> returns to a previous listening frequency.</p>
+<p>Detection uses the spectrum already arriving in your browser. A dimmed arrow means there is no suitable target in that direction. Detection depends on the receiver’s spectrum resolution.</p></section>
+<section id="audio"><h2>Audio controls</h2>
+<h3>Mute playback</h3><p>On desktop, click the speaker beside Full screen or press <strong>M</strong>. Click again to restore the current volume. Recording and decoding continue while the speaker is muted.</p>
+<h3>SQL · Squelch</h3><p>Switch SQL on during a quiet moment so it can estimate the noise floor. Adjust the threshold manually if weak voices disappear. Switch it off and on to estimate again. Reception continues while the audio is muted.</p>
+<h3>NR · Noise reduction</h3><p>Compare OFF, NR1 and NR2 on the same voice. If the audio breaks up with NR2, try NR1. Use OFF to check the original signal.</p>
+<h3>PBT · Passband tuning</h3><p>In USB or LSB, adjust the edges of the audio filter to reduce interference from a nearby signal. If speech becomes muffled, widen the filter or restore its default setting.</p></section>
+<section id="rec"><h2>Recording and sharing</h2><p>Press <strong>REC</strong> to start recording and press it again to stop. Recording settings are saved in this browser for this site. The initial default is uncompressed 16-bit PCM WAV. For smaller files, choose compressed recording in Settings before you start.</p>
+<p>To share a live frequency, use the share icon beside the receiver name when available. The recipient opens a live receiver, so what they hear depends on who is transmitting at the time.</p></section>
+<section id="help"><h2>Troubleshooting</h2>
+<details><summary>I see signals but hear nothing.</summary><p>Start audio, check the volume and temporarily disable SQL. Confirm that the signal falls inside the passband and that the mode matches the transmission.</p></details>
+<details><summary>The arrow keys do nothing.</summary><p>Unlock the controls, close any open menu or dialog and move focus out of text fields and sliders. Check that the receiver is connected.</p></details>
+<details><summary>Why does the audio pause?</summary><p>Open Connection statistics in Settings. Look for late audio arrivals and socket reopens. Compare with NR off. The figures describe data arriving at the browser and do not measure IP packet loss.</p></details>
+</section><footer>Christophe Suarez · F5PGP · PUBLIC V150 <a href="#top">Back to top ↑</a></footer>
+</main></html>
