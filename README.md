@@ -1,6 +1,6 @@
 # SpectraHub
 
-> Source snapshot of PUBLIC V091, for technical review and contributions.
+> Source snapshot of PUBLIC V150, for technical review and contributions.
 > This is not a complete standalone distribution or an attestation of complete corresponding source. Known gaps are documented below.
 
 SpectraHub is a web-based multi-protocol SDR reception console developed by
@@ -10,6 +10,14 @@ the browser. It connects directly to remote SDR receivers rather than
 routing audio through a central proxy.
 
 Project: https://spectrahub.fr/
+
+## Listening with V150
+
+SpectraHub supports OpenWebRX+, UberSDR, PhantomSDR+ and KiwiSDR. Start audio in SDR mode and choose USB or LSB. Enable AFC and allow a few seconds for station detection. On a phone, use the arrows around AFC to move between signals. Tap AFC again to restore the zoom buttons.
+
+[Quick Guide](web/SpectraHub-Quick-Guide.pdf) · [Release notes](RELEASE-NOTES.md)
+
+For keyboard shortcuts and detailed instructions, open Help in the desktop console. The monthly feature uses a separately maintained page at `web/sdr-of-the-month.html`.
 
 ## Development approach
 
@@ -21,7 +29,7 @@ I believe transparency about the development process is important. Constructive 
 
 ## Repository layout
 
-- `web/` — public console V091 (V090 with automatic squelch)
+- `web/` — public console V150, browser help, quick guide
   and source download page, including the recovered WDSP runtime binaries,
   RF decoder binaries, HFtools modules and PWA assets. The source copy and
   ZIP under web/sources/ are deployable release artifacts.
@@ -42,7 +50,7 @@ and HFtools audit reports and the publication checklist. The historical Zstandar
 From the repository root, start a local static server:
 
 ```sh
-python3 -m http.server 8000 --directory web
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
 Open http://127.0.0.1:8000/ in a browser. Use locally supplied compatible
@@ -50,7 +58,7 @@ catalogue and frequency files for reception tests; the production data
 are not included. Do not redistribute those files without reviewing their
 rights. This command is for local inspection, not a public deployment.
 
-A local browser smoke test with privately supplied data loaded seven pages
+The historical V091 browser smoke test with privately supplied data loaded seven pages
 and compiled all six WASM modules successfully without contacting public
 receivers. This is not a real reception test or a reproducible build.
 See [PUBLICATION-REVIEW-V091.md](PUBLICATION-REVIEW-V091.md).
